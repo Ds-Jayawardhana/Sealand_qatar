@@ -1,9 +1,51 @@
 /**
- * Sealand Qatar - Main Theme Interactions
+ * Sealand Qatar - Main Theme Interactions & 2026 Animation Engine
+ * Version: 1.2.0
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-	// 1. Mobile Menu Toggle
+	
+	// 1. 2026 Scroll Animation Engine (IntersectionObserver)
+	const animatedElements = document.querySelectorAll('[data-animate]');
+	
+	if ('IntersectionObserver' in window && animatedElements.length > 0) {
+		const observerOptions = {
+			root: null,
+			rootMargin: '0px 0px -40px 0px',
+			threshold: 0.12
+		};
+
+		const animationObserver = new IntersectionObserver(function (entries, observer) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					const el = entry.target;
+					const delay = el.getAttribute('data-delay');
+					
+					if (delay) {
+						setTimeout(function () {
+							el.classList.add('is-visible');
+						}, parseInt(delay, 10));
+					} else {
+						el.classList.add('is-visible');
+					}
+					
+					// Unobserve after animating in once
+					observer.unobserve(el);
+				}
+			});
+		}, observerOptions);
+
+		animatedElements.forEach(function (el) {
+			animationObserver.observe(el);
+		});
+	} else {
+		// Fallback for older browsers
+		animatedElements.forEach(function (el) {
+			el.classList.add('is-visible');
+		});
+	}
+
+	// 2. Mobile Menu Toggle
 	const menuToggleBtn = document.getElementById('menu-toggle-btn');
 	const navWrapper = document.getElementById('nav-wrapper');
 
@@ -13,7 +55,6 @@ document.addEventListener('DOMContentLoaded', function () {
 			menuToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 		});
 
-		// Close nav when clicking a link
 		const navLinks = navWrapper.querySelectorAll('a');
 		navLinks.forEach(function (link) {
 			link.addEventListener('click', function () {
@@ -23,12 +64,12 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// 2. Service Card Inquire Pre-fill and Smooth Scroll
-	const serviceLinks = document.querySelectorAll('.service-link[data-service]');
+	// 3. Service Card Pre-fill & Scroll to RFQ
+	const serviceLinks = document.querySelectorAll('.box-link[data-service]');
 	const rfqServiceSelect = document.getElementById('rfq-service');
 
 	serviceLinks.forEach(function (link) {
-		link.addEventListener('click', function (e) {
+		link.addEventListener('click', function () {
 			const targetService = this.getAttribute('data-service');
 			if (rfqServiceSelect && targetService) {
 				for (let i = 0; i < rfqServiceSelect.options.length; i++) {
@@ -41,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	// 3. Interactive RFQ Form Submission Simulation
+	// 4. Clean RFQ Form Handler
 	const rfqForm = document.getElementById('sealand-rfq-form');
 	const rfqStatus = document.getElementById('rfq-status-message');
 
@@ -49,12 +90,11 @@ document.addEventListener('DOMContentLoaded', function () {
 		rfqForm.addEventListener('submit', function (e) {
 			e.preventDefault();
 
-			const submitBtn = rfqForm.querySelector('.btn-submit-rfq');
+			const submitBtn = rfqForm.querySelector('.btn-submit-clean');
 			const originalBtnHtml = submitBtn.innerHTML;
 
-			// Indicate loading
 			submitBtn.disabled = true;
-			submitBtn.innerHTML = '<span>Processing Dispatch Request...</span>';
+			submitBtn.innerHTML = '<span>Processing RFQ...</span>';
 
 			const clientName = document.getElementById('rfq-name').value || 'Customer';
 			const companyName = document.getElementById('rfq-company').value || '';
@@ -64,26 +104,25 @@ document.addEventListener('DOMContentLoaded', function () {
 				submitBtn.disabled = false;
 				submitBtn.innerHTML = originalBtnHtml;
 
-				rfqStatus.className = 'rfq-status success';
 				rfqStatus.innerHTML = `
-					<strong>✓ RFQ Received!</strong> Thank you <em>${clientName}</em> ${companyName ? '(' + companyName + ')' : ''}.
-					Your inquiry for <strong>${serviceVal}</strong> has been logged. Our Doha Salwa duty engineer will respond within 60 minutes.
+					<strong>✓ Request Received!</strong> Thank you <em>${clientName}</em> ${companyName ? '(' + companyName + ')' : ''}.
+					Our Doha duty engineer will contact you regarding <strong>${serviceVal}</strong> within 60 minutes.
 				`;
 				rfqStatus.style.display = 'block';
 
 				rfqForm.reset();
-			}, 900);
+			}, 700);
 		});
 	}
 
-	// 4. Header Scroll Shadow Enhancement
+	// 5. Header Scroll Shadow
 	const siteHeader = document.getElementById('masthead');
 	if (siteHeader) {
 		window.addEventListener('scroll', function () {
-			if (window.scrollY > 30) {
-				siteHeader.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+			if (window.scrollY > 25) {
+				siteHeader.style.boxShadow = '0 4px 18px rgba(11, 25, 44, 0.08)';
 			} else {
-				siteHeader.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+				siteHeader.style.boxShadow = '0 2px 8px rgba(11, 25, 44, 0.05)';
 			}
 		});
 	}

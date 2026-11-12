@@ -5,6 +5,24 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.2.0] - 2026-11-13
+
+### Added
+- **2026 Centered Architecture:**
+  - Redesigned homepage layout with symmetrical, centered hierarchy for high visual balance.
+  - Centered hero section with live status pill, bilingual Arabic/English headlines, and 4-column metric tiles.
+  - Centered 6-division services grid with bulleted technical checklists.
+  - Centered brand partner pills and Doha Salwa facility operational overview.
+  - Centered lean 5-field RFQ procurement form with instant submission feedback.
+- **2026 Scroll Animation Engine:**
+  - Vanilla JS `IntersectionObserver` in `assets/js/main.js` with staggered delay (`data-delay`) and fade-up reveals.
+  - Live pulse animations on status badge and floating WhatsApp button.
+  - Hover elevation and border accent transitions on cards.
+- **Content Condensation:**
+  - Stripped unnecessary AI/marketing filler, emphasizing raw specs, sizes (1/8" to 12"), brands, and direct contact numbers.
+
+---
+
 ## [1.1.0] - 2026-11-13
 
 ### Added
