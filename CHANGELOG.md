@@ -5,6 +5,34 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.0.0] - 2026-11-13
+
+### Major Redesign from Zero (Kedex Maritime & GWC Logistics Inspiration)
+- **Official Finalized Brand Color Palette (Image 4 Specification):**
+  - **Primary Colors:** Deep Navy Blue (`#0A2A5E`) for headers, navigation, footer, dark banners, and stat cards; Ocean Teal (`#0F9B8E`) for sections, badges, and icons; Sky Blue (`#2E8BC0`) for gradients, hover states, and secondary links.
+  - **Supporting & Accent:** Crisp White (`#FFFFFF`) background; Light Grey (`#F2F4F7`) for alternating sections; Amber (`#E8871E`) reserved strictly for primary CTA action buttons (Request RFQ, Submit, Callout); Charcoal (`#1C1C1C`) for main titles; Slate (`#5A6572`) for body typography and specifications.
+  - Registered natively in `functions.php` via `editor-color-palette`.
+- **Brand Typography System:**
+  - **Headings & Titles:** `Almarai` (Weights 300, 400, 700, 800) Google Font.
+  - **Body & Descriptions:** `Lato` (Weights 300, 400, 700, 900) Google Font.
+- **Hero Section (Kedex Maritime Layout):**
+  - High-impact commercial port container ship background (`hero-marine-port.jpg`) with deep navy gradient overlay (`rgba(10, 42, 94, 0.94)`).
+  - Bilingual Arabic (`سيرفيسز ماراين لاند سي`) and English headlines.
+  - Amber CTA button (`#E8871E`) with chevron arrow + Sky Blue secondary button for 24/7 WhatsApp duty.
+  - Overlapping floating 4-metric bar in Deep Navy (`#0A2A5E`): 20+ Years GCC Experience, 1/8" - 12" Crimping, 100% Genuine OEM Spares, 24/7 Mobile Dispatch.
+- **Our Core Services (6 Clean Cards):**
+  - Pure white background with 6 clean cards featuring real photograph thumbnails, Ocean Teal icon badges, Almarai headings, concise 3-bullet technical checklists in Lato, and "LEARN MORE" links.
+- **Trusted by Operators. Driven by Excellence:**
+  - Split 2-column section on Light Grey (`#F2F4F7`) featuring real Salwa facility photography (`facility-salwa.jpg`) with floating 24/7 mobilization badge, paired with a 6-pillar capabilities grid.
+- **Industries We Serve:**
+  - Modern dark card grid covering Offshore Oil & Gas, Commercial Shipping, Marine Infrastructure, Port Operations, and Industrial Power Generation.
+- **Deep Navy Callout Banner:**
+  - High-contrast banner with anchor icon, 24/7 dispatch reassurance, and Amber CTA button.
+- **Get in Touch & Fast RFQ:**
+  - Dual-column section on Light Grey (`#F2F4F7`) pairing a clean 5-field RFQ procurement form with an authoritative Contact Information Card detailing Salwa workshop hours, phone, email, and WhatsApp duty.
+- **Deep Navy 4-Column Footer:**
+  - Complete footer in `#0A2A5E` with brand logo, Arabic title, quick links, technical services list, Salwa headquarters address, 24/7 hotline, and legal copyright bar.
+
 ## [1.3.0] - 2026-11-13
 
 ### Changed & Refined

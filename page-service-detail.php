@@ -5,7 +5,7 @@
  * Dedicated individual service template showing real photography, specifications, and fast RFQ.
  *
  * @package SealandQatar
- * @version 1.3.0
+ * @version 2.0.0
  */
 
 get_header();
@@ -184,7 +184,7 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 								<textarea id="rfq-message" name="rfq_message" rows="3" required placeholder="State dimensions, IMPA code, part numbers, or vessel ETA..."></textarea>
 							</div>
 
-							<button type="submit" class="btn-submit-calm" style="width:100%;">
+							<button type="submit" class="btn-amber-submit" style="width:100%; justify-content:center;">
 								Submit Inquiry &rarr;
 							</button>
 

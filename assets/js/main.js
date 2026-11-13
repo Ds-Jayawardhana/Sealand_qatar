@@ -1,6 +1,6 @@
 /**
- * Sealand Qatar - Main Theme Interactions & 2026 Animation Engine
- * Version: 1.2.0
+ * Sealand Marine Services Qatar - Main Theme Interactions & Animation Engine
+ * Version: 2.0.0
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', function () {
 						el.classList.add('is-visible');
 					}
 					
-					// Unobserve after animating in once
 					observer.unobserve(el);
 				}
 			});
@@ -64,25 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// 3. Service Card Pre-fill & Scroll to RFQ
-	const serviceLinks = document.querySelectorAll('.box-link[data-service]');
-	const rfqServiceSelect = document.getElementById('rfq-service');
-
-	serviceLinks.forEach(function (link) {
-		link.addEventListener('click', function () {
-			const targetService = this.getAttribute('data-service');
-			if (rfqServiceSelect && targetService) {
-				for (let i = 0; i < rfqServiceSelect.options.length; i++) {
-					if (rfqServiceSelect.options[i].value === targetService) {
-						rfqServiceSelect.selectedIndex = i;
-						break;
-					}
-				}
-			}
-		});
-	});
-
-	// 4. Clean RFQ Form Handler
+	// 3. RFQ Form Submission Handler
 	const rfqForm = document.getElementById('sealand-rfq-form');
 	const rfqStatus = document.getElementById('rfq-status-message');
 
@@ -90,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		rfqForm.addEventListener('submit', function (e) {
 			e.preventDefault();
 
-			const submitBtn = rfqForm.querySelector('.btn-submit-clean');
+			const submitBtn = rfqForm.querySelector('button[type="submit"]');
 			const originalBtnHtml = submitBtn.innerHTML;
 
 			submitBtn.disabled = true;
@@ -98,15 +79,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
 			const clientName = document.getElementById('rfq-name').value || 'Customer';
 			const companyName = document.getElementById('rfq-company').value || '';
-			const serviceVal = rfqServiceSelect ? rfqServiceSelect.value : 'General Marine Support';
+			const rfqServiceSelect = document.getElementById('rfq-service');
+			const serviceVal = rfqServiceSelect ? rfqServiceSelect.value : 'Marine Technical Service';
 
 			setTimeout(function () {
 				submitBtn.disabled = false;
 				submitBtn.innerHTML = originalBtnHtml;
 
 				rfqStatus.innerHTML = `
-					<strong>✓ Request Received!</strong> Thank you <em>${clientName}</em> ${companyName ? '(' + companyName + ')' : ''}.
-					Our Doha duty engineer will contact you regarding <strong>${serviceVal}</strong> within 60 minutes.
+					<strong>✓ RFQ Received Successfully!</strong> Thank you <em>${clientName}</em> ${companyName ? '(' + companyName + ')' : ''}.
+					Our Doha duty engineering team has received your request regarding <strong>${serviceVal}</strong> and will contact you within 60 minutes.
 				`;
 				rfqStatus.style.display = 'block';
 
@@ -115,14 +97,14 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// 5. Header Scroll Shadow
+	// 4. Header Scroll Shadow Effect
 	const siteHeader = document.getElementById('masthead');
 	if (siteHeader) {
 		window.addEventListener('scroll', function () {
-			if (window.scrollY > 25) {
-				siteHeader.style.boxShadow = '0 4px 18px rgba(11, 25, 44, 0.08)';
+			if (window.scrollY > 30) {
+				siteHeader.style.boxShadow = '0 6px 20px rgba(10, 42, 94, 0.08)';
 			} else {
-				siteHeader.style.boxShadow = '0 2px 8px rgba(11, 25, 44, 0.05)';
+				siteHeader.style.boxShadow = '0 2px 10px rgba(10, 42, 94, 0.04)';
 			}
 		});
 	}
