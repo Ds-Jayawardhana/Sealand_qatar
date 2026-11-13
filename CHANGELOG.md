@@ -5,6 +5,17 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.5.1] - 2026-11-13
+
+### Fixed (Eliminated Accidental Orange Canvas Leak)
+- **Resolved CSS Nesting Syntax Error:**
+  - Fixed a duplicate `html {` declaration at the top of `custom.css` and removed an orphaned declaration block below `.btn-amber-cta`.
+  - Modern browser engines (Chrome/Safari) were parsing the orphaned declaration as nested inside `html { background: var(--color-amber); }`, causing the global browser canvas to render in amber orange (#E8871E) beyond the main container.
+  - The entire page background is now properly restored to pure White (`#FFFFFF`) with Deep Navy (`#0A2A5E`) on bottom overscroll.
+- **Cache Invalidation:** Bumped `_S_VERSION` to `2.5.1` to force immediate browser cache refresh.
+
+---
+
 ## [2.5.0] - 2026-11-13
 
 ### Added & Fixed (Comprehensive Header Polish, Dynamic Mega Menu & Creative 404 Experience)

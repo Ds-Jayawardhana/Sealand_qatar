@@ -67,7 +67,6 @@
    2. RESET
    -------------------------------------------------------------------------- */
 html {
-html {
 	scroll-behavior: smooth;
 	box-sizing: border-box;
 	background-color: var(--color-navy); /* Eliminates white line on bottom overscroll */
@@ -652,20 +651,6 @@ img {
 	flex-shrink: 0 !important;
 	height: 42px;
 	line-height: 1;
-	transition: background var(--transition), transform var(--transition);
-}
-	background: var(--color-amber);
-	color: #FFFFFF;
-	font-family: var(--font-heading);
-	font-size: 0.9rem;
-	font-weight: 700;
-	padding: 10px 22px;
-	border-radius: var(--radius-sm);
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	border: none;
-	cursor: pointer;
 	transition: background var(--transition), transform var(--transition);
 }
 
