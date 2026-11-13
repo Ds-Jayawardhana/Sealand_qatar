@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Theme version - bumped systematically with each release.
-	define( '_S_VERSION', '1.2.0' );
+	define( '_S_VERSION', '1.3.0' );
 }
 
 /**
@@ -101,45 +101,40 @@ function sealandqatar_setup() {
 	);
 
 	/**
-	 * Sealand Qatar Official Brand Color Palette
+	 * Sealand Qatar Official Calm Color Palette (Non-AI, Engineering Grade)
 	 */
 	add_theme_support(
 		'editor-color-palette',
 		array(
 			array(
-				'name'  => esc_html__( 'Sealand Maritime Teal', 'sealandqatar' ),
-				'slug'  => 'brand-teal',
-				'color' => '#13948F',
+				'name'  => esc_html__( 'Slate Navy', 'sealandqatar' ),
+				'slug'  => 'slate-navy',
+				'color' => '#0F1E36',
 			),
 			array(
-				'name'  => esc_html__( 'Deep Marine Teal', 'sealandqatar' ),
-				'slug'  => 'brand-teal-dark',
-				'color' => '#0D615E',
+				'name'  => esc_html__( 'Maritime Slate', 'sealandqatar' ),
+				'slug'  => 'maritime-slate',
+				'color' => '#1E3A5F',
 			),
 			array(
-				'name'  => esc_html__( 'Industrial Steel Navy', 'sealandqatar' ),
-				'slug'  => 'steel-navy',
-				'color' => '#0B192C',
+				'name'  => esc_html__( 'Deep Charcoal', 'sealandqatar' ),
+				'slug'  => 'deep-charcoal',
+				'color' => '#111827',
 			),
 			array(
-				'name'  => esc_html__( 'Maritime Safety Amber', 'sealandqatar' ),
-				'slug'  => 'safety-amber',
-				'color' => '#EA580C',
+				'name'  => esc_html__( 'Muted Body Gray', 'sealandqatar' ),
+				'slug'  => 'body-gray',
+				'color' => '#4B5563',
 			),
 			array(
-				'name'  => esc_html__( 'Industrial Brass Gold', 'sealandqatar' ),
-				'slug'  => 'action-gold',
-				'color' => '#D97706',
+				'name'  => esc_html__( 'Cool Border Gray', 'sealandqatar' ),
+				'slug'  => 'border-gray',
+				'color' => '#E5E7EB',
 			),
 			array(
-				'name'  => esc_html__( 'Charcoal Slate', 'sealandqatar' ),
-				'slug'  => 'charcoal-slate',
-				'color' => '#1E293B',
-			),
-			array(
-				'name'  => esc_html__( 'Clean Deck Off-White', 'sealandqatar' ),
-				'slug'  => 'deck-off-white',
-				'color' => '#F8FAFC',
+				'name'  => esc_html__( 'Soft Light Surface', 'sealandqatar' ),
+				'slug'  => 'light-surface',
+				'color' => '#F9FAFB',
 			),
 			array(
 				'name'  => esc_html__( 'Pure White', 'sealandqatar' ),
@@ -187,8 +182,8 @@ add_action( 'widgets_init', 'sealandqatar_widgets_init' );
  * Enqueue scripts and styles.
  */
 function sealandqatar_scripts() {
-	// Google Fonts: Plus Jakarta Sans
-	wp_enqueue_style( 'sealandqatar-google-fonts', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap', array(), null );
+	// Calm Modern Typography: DM Sans (Headings) + Inter (Body)
+	wp_enqueue_style( 'sealandqatar-google-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@300;400;500;600&display=swap', array(), null );
 
 	// Underscores core theme stylesheet
 	wp_enqueue_style( 'sealandqatar-style', get_stylesheet_uri(), array(), _S_VERSION );
