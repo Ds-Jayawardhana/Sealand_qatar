@@ -5,6 +5,34 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.5.0] - 2026-11-13
+
+### Added & Fixed (Comprehensive Header Polish, Dynamic Mega Menu & Creative 404 Experience)
+- **Header Overlap Resolution (#1):**
+  - Overruled Underscores' default `.main-navigation { width: 100%; }` to `width: auto !important;`, preventing collision between logo/company name and primary navigation links.
+  - Implemented flex layout with `flex-shrink: 0` on branding and CTA, plus tuned laptop spacing (`1025px - 1260px`) so `Home` and brand name never overlap across any viewport.
+- **Sleek Horizontal "Get a Quote" Button (#2):**
+  - Added `white-space: nowrap !important; flex-shrink: 0 !important;` and fixed height (`42px`), preventing the button from squishing into a boxed two-line layout.
+- **Balanced 1-Line Services Titles (#3):**
+  - Set `white-space: nowrap !important;` on all service links and names, ensuring no service title is split across 2-3 awkward lines.
+- **Dynamic Image Switching & Clean Visual Card (#4):**
+  - Engineered smooth JavaScript hover engine that instantly swaps the visual card image, division title, and explore link when hovering each of the 6 core services.
+  - Preloaded division images for flicker-free transitions.
+  - Removed description paragraph from the featured visual card as requested.
+- **Wider, Calm & Modern Services Mega Menu (#5):**
+  - Increased dropdown panel width to `980px` (with generous `gap: 34px; padding: 34px 38px; border-radius: 20px;`) for a spacious, modern, and uncluttered layout.
+- **Bespoke Maritime-Themed 404 Page (#6):**
+  - Built a custom `404.php` featuring an animated nautical radar sonar visual with concentric rings, radar sweep, and blinking waypoint beacon.
+  - Displayed real navigational coordinates for Doha Commercial Port sector.
+  - Provided 3 direct harbor route cards (Hydraulics, Ship Chandelling, 24/7 Duty Office) and dual action CTA buttons.
+- **Cross-Device Responsive Optimization (#7):**
+  - Adjusted hamburger menu toggle to trigger cleanly at `<= 1024px`, ensuring iPads, tablets, and small laptops receive an intuitive mobile drawer rather than cramped desktop navigation.
+  - Polished mobile drawer with inline accordion view of all 6 services.
+- **White Line Below Footer Removed (#8):**
+  - Set `html { background-color: var(--color-navy); }` and configured `#page` as a flex column container with `min-height: 100vh;` and `.site-footer { margin-top: auto; margin-bottom: 0 !important; border-bottom: none !important; }`. This completely eliminates white overscroll or subpixel gaps below the navy footer.
+
+---
+
 ## [2.4.1] - 2026-11-13
 
 ### Fixed (Services Dropdown Visibility & Theme Inheritance Bug)

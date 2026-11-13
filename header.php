@@ -84,14 +84,14 @@
 									<div class="mega-menu-col">
 										<span class="mega-col-title">WORKSHOP &amp; ENGINEERING</span>
 										<div class="mega-vertical-list">
-											<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-item-link is-hovered" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-hydraulics.jpg' ); ?>" data-title="Hydraulic Services &amp; Hoses" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Hydraulic Services &amp; Hoses</span>
 												<span class="mega-item-tag">1/8" – 12"</span>
 											</a>
-											<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="mega-item-link" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-engineering.jpg' ); ?>" data-title="Marine Engineering &amp; Machining" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Marine Engineering &amp; Machining</span>
 											</a>
-											<a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>" class="mega-item-link" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-fuel-injection.jpg' ); ?>" data-title="Diesel Fuel Injection Calibration" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Diesel Fuel Injection Calibration</span>
 											</a>
 										</div>
@@ -101,14 +101,14 @@
 									<div class="mega-menu-col">
 										<span class="mega-col-title">FLEET &amp; PORT SYSTEMS</span>
 										<div class="mega-vertical-list">
-											<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="mega-item-link" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-chandelling.jpg' ); ?>" data-title="Ship Chandelling &amp; Deck Stores" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Ship Chandelling &amp; Deck Stores</span>
 												<span class="mega-item-tag">IMPA/ISSA</span>
 											</a>
-											<a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>" class="mega-item-link" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-generators.jpg' ); ?>" data-title="Generator Servicing &amp; Standby" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Generator Servicing &amp; Standby</span>
 											</a>
-											<a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>" class="mega-item-link">
+											<a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>" class="mega-item-link" data-img="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-navigation.jpg' ); ?>" data-title="Navigation Radar &amp; Electronics" data-badge="CORE DIVISION">
 												<span class="mega-item-name">Navigation Radar &amp; Electronics</span>
 											</a>
 											<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="mega-view-all-btn">
@@ -117,18 +117,17 @@
 										</div>
 									</div>
 
-									<!-- Column 3: Featured Visual Card -->
+									<!-- Column 3: Dynamic Visual Card (Changes per hovered service, description removed) -->
 									<div class="mega-featured-col">
 										<div class="mega-featured-card">
 											<div class="mega-card-img-wrap">
-												<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-hydraulics.jpg' ); ?>" alt="Featured Hydraulic Crimping">
+												<img id="mega-dynamic-img" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-hydraulics.jpg' ); ?>" alt="Sealand Marine Services Division">
 											</div>
 											<div class="mega-card-overlay"></div>
 											<div class="mega-card-body">
-												<span class="mega-card-badge">FEATURED</span>
-												<h4 class="mega-card-title">Hydraulic Hose Assemblies</h4>
-												<p class="mega-card-desc">1/8" to 12" high-pressure crimping with 24/7 mobile workshop dispatch across all Qatar commercial ports.</p>
-												<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-card-link">
+												<span class="mega-card-badge" id="mega-dynamic-badge">CORE DIVISION</span>
+												<h4 class="mega-card-title" id="mega-dynamic-title">Hydraulic Services &amp; Hoses</h4>
+												<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-card-link" id="mega-dynamic-link">
 													Explore Division &rarr;
 												</a>
 											</div>

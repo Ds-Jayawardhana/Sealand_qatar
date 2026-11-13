@@ -109,4 +109,44 @@ document.addEventListener('DOMContentLoaded', function () {
 			}
 		});
 	}
+
+	// 5. Dynamic Mega Menu Hover Engine (Image, Title & URL Switching)
+	const megaLinks = document.querySelectorAll('.main-navigation .mega-item-link');
+	const megaImg = document.getElementById('mega-dynamic-img');
+	const megaTitle = document.getElementById('mega-dynamic-title');
+	const megaCardLink = document.getElementById('mega-dynamic-link');
+
+	if (megaLinks.length > 0 && megaImg && megaTitle && megaCardLink) {
+		// Preload division images for instant, flicker-free transitions
+		megaLinks.forEach(function (link) {
+			const imgSrc = link.getAttribute('data-img');
+			if (imgSrc) {
+				const pre = new Image();
+				pre.src = imgSrc;
+			}
+
+			link.addEventListener('mouseenter', function () {
+				const newImg = this.getAttribute('data-img');
+				const newTitle = this.getAttribute('data-title');
+				const newUrl = this.getAttribute('href');
+
+				megaLinks.forEach(function (l) { l.classList.remove('is-hovered'); });
+				this.classList.add('is-hovered');
+
+				if (newImg && megaImg.getAttribute('src') !== newImg) {
+					megaImg.style.opacity = '0.4';
+					setTimeout(function () {
+						megaImg.src = newImg;
+						megaImg.style.opacity = '1';
+					}, 90);
+				}
+				if (newTitle) {
+					megaTitle.textContent = newTitle;
+				}
+				if (newUrl) {
+					megaCardLink.setAttribute('href', newUrl);
+				}
+			});
+		});
+	}
 });
