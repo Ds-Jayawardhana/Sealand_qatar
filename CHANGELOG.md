@@ -5,6 +5,30 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.3.0] - 2026-11-13
+
+### Added (Complete Favicons & Comprehensive SEO Suite)
+- **Universal Multi-Resolution Favicon Suite:**
+  - Generated transparent, high-res favicons from official brand emblem: `favicon.ico` (multi-res 16, 32, 48), `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `apple-touch-icon.png` (180x180), `android-chrome-192x192.png`, `android-chrome-512x512.png`.
+  - Created and deployed `site.webmanifest` in root and theme.
+  - Linked all favicon and webmanifest assets in `<head>`.
+- **Dynamic SEO Engine (`inc/seo.php`):**
+  - Document title parts filter producing keyword-rich, localized titles across all 12 page routes.
+  - Unique contextual meta descriptions and keyword tags for each section.
+  - Canonical URL links (`<link rel="canonical">`) for duplicate content prevention.
+  - Robots directives: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`.
+  - Geo meta tags for Doha, Qatar local ranking (`geo.region`, `geo.placename`, `geo.position`, `ICBM`).
+  - Open Graph (OG) protocol tags for Facebook and LinkedIn with absolute image dimensions (1376x768).
+  - Twitter summary_large_image card tags.
+- **Schema.org JSON-LD Structured Data:**
+  - Integrated `@graph` schema combining `LocalBusiness`, `MarineBusiness`, and `ProfessionalService` entities with full address, 24/7 hours, coordinates, contact points, and service catalog.
+  - Added `WebSite` schema for search engine rich results.
+- **Search Engine Discovery Assets:**
+  - Standards-compliant `robots.txt` allowing crawler access and referencing sitemaps.
+  - Standards-compliant `sitemap.xml` with priority levels and change frequencies for all 12 website pages.
+
+---
+
 ## [2.2.1] - 2026-11-13
 
 ### Changed

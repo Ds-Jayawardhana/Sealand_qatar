@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Theme version - bumped systematically with each release.
-	define( '_S_VERSION', '2.2.1' );
+	define( '_S_VERSION', '2.3.0' );
 }
 
 /**
@@ -235,4 +235,10 @@ require get_template_directory() . '/inc/customizer.php';
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
+
+/**
+ * SEO, Meta Tags, Favicons & Schema.org JSON-LD Structured Data Engine.
+ */
+require get_template_directory() . '/inc/seo.php';
+
 
