@@ -5,6 +5,15 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.2.1] - 2026-11-13
+
+### Changed
+- **Bespoke "Sealand" Hero Visual:**
+  - Replaced generic port background with `hero-sealand-marine.jpg` — a vibrant, colorful commercial maritime photograph specifically embodying the "Sea and Land" (Sealand) operations: deep azure waters, modern container ship and offshore support vessel meeting the bustling sunny container port terminal, gantry cranes, and Doha coastline.
+  - Adjusted `.hero-overlay` to a directional gradient (`linear-gradient(90deg, rgba(10,42,94,0.74) 0%, rgba(10,42,94,0.46) 55%, rgba(7,28,64,0.18) 100%)`) allowing the vivid colors of the vessel, ocean, and quayside to shine through on the right while maintaining crisp contrast for typography on the left.
+
+---
+
 ## [2.2.0] - 2026-11-13
 
 ### Added & Refined (Full Interior Pages Suite)

@@ -18,9 +18,9 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 <main id="primary" class="site-main homepage-wrapper">
 
 	<!-- =================================================================
-	     1. HERO SECTION
+	     1. HERO SECTION (Sealand Marine & Port Vessel Visual)
 	     ================================================================= -->
-	<section class="hero-kedex" style="background-image: url('<?php echo esc_url( $assets_uri . 'hero-marine-port.jpg' ); ?>');">
+	<section class="hero-kedex" style="background-image: url('<?php echo esc_url( $assets_uri . 'hero-sealand-marine.jpg' ); ?>');">
 		<div class="hero-overlay"></div>
 		
 		<div class="hero-container">

@@ -3,7 +3,7 @@
  * The header for our theme
  *
  * @package SealandQatar
- * @version 2.2.0
+ * @version 2.2.1
  */
 
 ?>
