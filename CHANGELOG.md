@@ -5,6 +5,20 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.6.0] - 2026-11-13
+
+### Fixed & Changed (Purple Button Elimination & Ocean Teal Bottom CTA Section)
+- **Eliminated Purple Visited Buttons (#1):**
+  - Removed WordPress Underscores' default `a:visited { color: #800080; }` from `style.css` which was turning clicked/visited links and buttons purple.
+  - Implemented comprehensive `:link, :visited, :hover, :focus, :active` overrides across all button and navigation classes (`.btn-amber-cta`, `.btn-amber-hero`, `.btn-secondary-hero`, `.btn-amber-callout`, `.btn-navy-outline`, `.btn-amber-submit`, `.mega-card-link`, `.mega-view-all-btn`, `.mega-item-link`, `.link-view-all`). Buttons now strictly retain their crisp white `#FFFFFF` or brand colors regardless of visited history.
+- **Vibrant Ocean Teal Bottom CTA Section (#2):**
+  - Restyled the bottom CTA banner (`.callout-teal-banner`) from dark navy to a rich **Ocean Teal gradient** (`linear-gradient(135deg, #0F9B8E 0%, #0C857A 45%, #08665E 100%)`) matching the user-approved brand palette ("Teal banner | Amber CTA").
+  - Provides a distinct, high-contrast visual break between the page content and the Deep Navy `#0A2A5E` footer.
+  - Enhanced with bold white headings (`#FFFFFF`), soft mint subheadings (`#E6F7F5`), and an amber CTA button with smooth white-hover transition.
+- **Cache Invalidation:** Bumped `_S_VERSION` to `2.6.0` in `style.css` and `functions.php` to ensure immediate stylesheet reload.
+
+---
+
 ## [2.5.1] - 2026-11-13
 
 ### Fixed (Eliminated Accidental Orange Canvas Leak)

@@ -289,9 +289,9 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 	</section>
 
 	<!-- =================================================================
-	     6. CALLOUT BANNER
+	     6. CALLOUT BANNER (Ocean Teal Palette Matched)
 	     ================================================================= -->
-	<section class="callout-navy-banner">
+	<section class="callout-teal-banner">
 		<div class="section-container">
 			<div class="callout-flex" data-animate="fade-up">
 				<div class="callout-text-wrap">

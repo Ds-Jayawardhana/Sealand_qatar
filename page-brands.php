@@ -215,8 +215,8 @@ $brands = array(
 		</div>
 	</section>
 
-	<!-- Callout Banner -->
-	<section class="callout-navy-banner">
+	<!-- Callout Banner (Ocean Teal Palette Matched) -->
+	<section class="callout-teal-banner">
 		<div class="section-container">
 			<div class="callout-flex" data-animate="fade-up">
 				<div class="callout-text-wrap">

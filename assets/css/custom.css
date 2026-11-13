@@ -109,14 +109,89 @@ h1, h2, h3, h4, h5, h6 {
 	margin-top: 0;
 }
 
-a {
+a,
+a:visited {
 	color: var(--color-navy);
 	text-decoration: none;
 	transition: color var(--transition);
 }
 
-a:hover {
+a:hover,
+a:focus {
 	color: var(--color-amber);
+}
+
+/* Universal Button Visited State Overrides (Fix #1: Prevents Purple Visited Buttons) */
+a[class*="btn"],
+button[class*="btn"],
+a[class*="btn"]:visited,
+button[class*="btn"]:visited {
+	text-decoration: none;
+}
+
+.btn-amber-cta,
+.btn-amber-cta:link,
+.btn-amber-cta:visited,
+.btn-amber-cta:active,
+.btn-amber-hero,
+.btn-amber-hero:link,
+.btn-amber-hero:visited,
+.btn-amber-hero:active,
+.btn-amber-callout,
+.btn-amber-callout:link,
+.btn-amber-callout:visited,
+.btn-amber-callout:active,
+.btn-amber-submit,
+.btn-amber-submit:link,
+.btn-amber-submit:visited,
+.btn-amber-submit:active {
+	color: #FFFFFF !important;
+}
+
+.btn-secondary-hero,
+.btn-secondary-hero:link,
+.btn-secondary-hero:visited,
+.btn-secondary-hero:active,
+.btn-navy-outline,
+.btn-navy-outline:link,
+.btn-navy-outline:visited,
+.btn-navy-outline:active {
+	color: #FFFFFF !important;
+}
+
+.mega-card-link,
+.mega-card-link:link,
+.mega-card-link:visited,
+.mega-card-link:active {
+	color: #FFFFFF !important;
+}
+
+.link-view-all,
+.link-view-all:link,
+.link-view-all:visited,
+.mega-view-all-btn,
+.mega-view-all-btn:link,
+.mega-view-all-btn:visited {
+	color: var(--color-navy) !important;
+}
+
+.link-view-all:hover,
+.link-view-all:focus,
+.mega-view-all-btn:hover,
+.mega-view-all-btn:focus {
+	color: var(--color-amber) !important;
+}
+
+.main-navigation .mega-vertical-list .mega-item-link,
+.main-navigation .mega-vertical-list .mega-item-link:link,
+.main-navigation .mega-vertical-list .mega-item-link:visited {
+	color: var(--color-charcoal) !important;
+}
+
+.main-navigation .mega-vertical-list .mega-item-link:hover,
+.main-navigation .mega-vertical-list .mega-item-link:focus,
+.main-navigation .mega-vertical-list .mega-item-link.is-hovered {
+	color: var(--color-amber) !important;
 }
 
 img {
@@ -746,21 +821,25 @@ img {
 	transform: translateY(-2px);
 }
 
-.btn-secondary-hero {
+.btn-secondary-hero,
+.btn-secondary-hero:link,
+.btn-secondary-hero:visited {
 	background: rgba(255, 255, 255, 0.12);
 	border: 2px solid rgba(255, 255, 255, 0.4);
-	color: #FFFFFF;
+	color: #FFFFFF !important;
 	font-family: var(--font-heading);
 	font-size: 1rem;
 	font-weight: 700;
 	padding: 13px 28px;
 	border-radius: var(--radius-sm);
 	transition: background var(--transition);
+	text-decoration: none;
 }
 
-.btn-secondary-hero:hover {
+.btn-secondary-hero:hover,
+.btn-secondary-hero:focus {
 	background: rgba(255, 255, 255, 0.25);
-	color: #FFFFFF;
+	color: #FFFFFF !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1095,50 +1174,77 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   12. CALLOUT BANNER
+   12. CALLOUT BANNER (Issue #2: Ocean Teal Palette Matched Before Footer)
    -------------------------------------------------------------------------- */
-.callout-navy-banner {
-	background: var(--color-navy);
-	padding: 50px 0;
+.callout-navy-banner,
+.callout-teal-banner {
+	background: linear-gradient(135deg, #0F9B8E 0%, #0C857A 45%, #08665E 100%);
+	padding: 60px 0;
+	position: relative;
+	overflow: hidden;
+	color: #FFFFFF;
+	box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.callout-navy-banner::before,
+.callout-teal-banner::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+	pointer-events: none;
 }
 
 .callout-flex {
+	position: relative;
+	z-index: 2;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 30px;
+	gap: 32px;
 }
 
 .callout-heading {
 	font-family: var(--font-heading);
-	font-size: 1.6rem;
-	font-weight: 700;
+	font-size: 1.65rem;
+	font-weight: 800;
 	color: #FFFFFF;
 	margin-bottom: 6px;
+	letter-spacing: -0.01em;
 }
 
 .callout-sub {
 	font-family: var(--font-body);
 	font-size: 1.05rem;
-	color: #94A3B8;
+	color: #E6F7F5;
 	margin: 0;
+	line-height: 1.5;
 }
 
 .btn-amber-callout {
-	background: var(--color-amber);
-	color: #FFFFFF;
+	background: var(--color-amber) !important;
+	color: #FFFFFF !important;
 	font-family: var(--font-heading);
 	font-size: 0.95rem;
 	font-weight: 700;
-	padding: 14px 28px;
+	padding: 13px 28px;
 	border-radius: var(--radius-sm);
-	white-space: nowrap;
-	transition: background var(--transition);
+	white-space: nowrap !important;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+	transition: all var(--transition);
+	text-decoration: none;
+	flex-shrink: 0;
 }
 
-.btn-amber-callout:hover {
-	background: var(--color-amber-hover);
-	color: #FFFFFF;
+.btn-amber-callout:hover,
+.btn-amber-callout:focus {
+	background: #FFFFFF !important;
+	color: var(--color-navy) !important;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
 }
 
 /* --------------------------------------------------------------------------

@@ -203,8 +203,8 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 		</div>
 	</div>
 
-	<!-- Bottom Callout -->
-	<section class="callout-navy-banner">
+	<!-- Bottom Callout (Ocean Teal Palette Matched) -->
+	<section class="callout-teal-banner">
 		<div class="section-container">
 			<div class="callout-flex" data-animate="fade-up">
 				<div class="callout-text-wrap">
