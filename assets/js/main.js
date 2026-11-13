@@ -54,7 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
 			menuToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 		});
 
-		const navLinks = navWrapper.querySelectorAll('a');
+		// Close mobile navigation drawer when actual destination links are clicked
+		const navLinks = navWrapper.querySelectorAll('a:not(.mega-trigger-link)');
 		navLinks.forEach(function (link) {
 			link.addEventListener('click', function () {
 				navWrapper.classList.remove('is-open');

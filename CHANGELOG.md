@@ -5,6 +5,20 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.4.1] - 2026-11-13
+
+### Fixed (Services Dropdown Visibility & Theme Inheritance Bug)
+- **Resolved Fatal Off-Screen Pushing (`style.css` `.main-navigation ul ul`):**
+  - WordPress Underscores core CSS rules (`.main-navigation ul ul { position: absolute; left: -999em; }`) were inadvertently targeting the nested `<ul>` inside the mega menu, causing all service links to be rendered 999em off-screen.
+  - Converted the columns to semantic `<div class="mega-vertical-list">` with direct `<a>` link elements, completely preventing any collision with theme `ul ul` styles.
+  - Added high-specificity CSS resets (`position: static !important; left: auto !important; float: none !important; width: 100% !important; display: flex !important; flex-direction: column !important;`).
+- **Added Comprehensive Mobile & Tablet Drawer Support:**
+  - In responsive viewports (`<= 992px`), `.mega-dropdown-panel` now renders cleanly as an inline accordion section directly below the Services nav item with a sleek amber border accent.
+  - Prevented `.mega-trigger-link` from prematurely closing the mobile drawer on tap.
+- **Cache Invalidation:** Bumped `_S_VERSION` to `2.4.1` to force immediate reload of CSS and JS across all client browsers.
+
+---
+
 ## [2.4.0] - 2026-11-13
 
 ### Changed (Services Mega Menu Dropdown)

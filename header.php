@@ -83,52 +83,38 @@
 									<!-- Column 1: Workshop & Engineering -->
 									<div class="mega-menu-col">
 										<span class="mega-col-title">WORKSHOP &amp; ENGINEERING</span>
-										<ul class="mega-vertical-list">
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Hydraulic Services &amp; Hoses</span>
-													<span class="mega-item-tag">1/8" – 12"</span>
-												</a>
-											</li>
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Marine Engineering &amp; Machining</span>
-												</a>
-											</li>
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Diesel Fuel Injection Calibration</span>
-												</a>
-											</li>
-										</ul>
+										<div class="mega-vertical-list">
+											<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Hydraulic Services &amp; Hoses</span>
+												<span class="mega-item-tag">1/8" – 12"</span>
+											</a>
+											<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Marine Engineering &amp; Machining</span>
+											</a>
+											<a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Diesel Fuel Injection Calibration</span>
+											</a>
+										</div>
 									</div>
 
 									<!-- Column 2: Fleet & Specialized Systems -->
 									<div class="mega-menu-col">
 										<span class="mega-col-title">FLEET &amp; PORT SYSTEMS</span>
-										<ul class="mega-vertical-list">
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Ship Chandelling &amp; Deck Stores</span>
-													<span class="mega-item-tag">IMPA/ISSA</span>
-												</a>
-											</li>
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Generator Servicing &amp; Standby</span>
-												</a>
-											</li>
-											<li>
-												<a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>" class="mega-item-link">
-													<span class="mega-item-name">Navigation Radar &amp; Electronics</span>
-												</a>
-											</li>
-											<li class="mega-all-item">
-												<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="mega-view-all-btn">
-													View All 6 Core Divisions &rarr;
-												</a>
-											</li>
-										</ul>
+										<div class="mega-vertical-list">
+											<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Ship Chandelling &amp; Deck Stores</span>
+												<span class="mega-item-tag">IMPA/ISSA</span>
+											</a>
+											<a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Generator Servicing &amp; Standby</span>
+											</a>
+											<a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>" class="mega-item-link">
+												<span class="mega-item-name">Navigation Radar &amp; Electronics</span>
+											</a>
+											<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="mega-view-all-btn">
+												View All 6 Core Divisions &rarr;
+											</a>
+										</div>
 									</div>
 
 									<!-- Column 3: Featured Visual Card -->
