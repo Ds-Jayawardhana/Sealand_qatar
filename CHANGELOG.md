@@ -5,6 +5,37 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.2.0] - 2026-11-13
+
+### Added & Refined (Full Interior Pages Suite)
+- **About Us Page (`page-about.php`):**
+  - High-impact page hero with port background and amber pretitle.
+  - Two Decades of Maritime Excellence story paired with real Salwa engineering facility image.
+  - 4-stat metrics ribbon (20+ Years Experience, 500+ Projects, 6 Technical Divisions, 24/7 Mobile Dispatch).
+  - Four corporate pillars (Safety First, Speed & Reliability, Technical Excellence, Global Partnerships).
+  - Modern callout banner linking to the RFQ system.
+- **Services Hub Page (`page-services.php`):**
+  - Updated to v2.1.0 clean card design without clipped badges.
+  - Full-width hero, 6 distinct division cards with real commercial photography, one-line summaries, and direct inquiry links.
+  - Berthside emergency mobile dispatch hotline callout.
+- **Service Detail Template (`page-service-detail.php`):**
+  - Dynamic template mapping all 6 child services with tailored descriptions and specification tables.
+  - Clean 2-column layout: detailed technical specs table on left, sticky fast RFQ form on right.
+  - Completely stripped of WhatsApp references and old styles.
+- **Products & Supplies Page (`page-products.php`):**
+  - Comprehensive catalog covering Hydraulic Components & Hoses, Deck & Engine Marine Stores (IMPA/ISSA), Diesel Fuel Injection Spares, and Generator Spares.
+  - Quality assurance metrics bar (100% Genuine OEM Traceability, 1/8" to 12" In-Stock, Same Day Port Delivery).
+  - Dedicated parts and supplies RFQ form with category selector.
+- **Authorized Brands Page (`page-brands.php`):**
+  - Showcase grid of 12 global principals: Eaton, IMM Hydraulics, Vitillo, Cast S.p.A., Bosch, Delphi, Denso, Zexel, Caterpillar, Cummins, Perkins, Yanmar.
+  - Brand cards featuring country of origin badges, scope of supply, and stocked inventory items.
+  - Traceability and zero-counterfeits commitment section.
+- **Contact & Fast RFQ Page (`page-contact.php`):**
+  - Dual-column architecture: comprehensive 5-field RFQ procurement form on the left.
+  - Doha Operational Headquarters card on the right detailing Salwa workshop address, 24/7 hotline, direct email, counter hours, and Qatar commercial ports covered (Hamad, Ras Laffan, Mesaieed, Old Doha, Al Ruwais).
+
+---
+
 ## [2.1.0] - 2026-11-13
 
 ### Fixed (14 Homepage Issues)
@@ -37,11 +68,10 @@ The project adheres to [Semantic Versioning](https://semver.org/).
   - **Body & Descriptions:** `Lato` (Weights 300, 400, 700, 900) Google Font.
 - **Hero Section (Kedex Maritime Layout):**
   - High-impact commercial port container ship background (`hero-marine-port.jpg`) with deep navy gradient overlay (`rgba(10, 42, 94, 0.94)`).
-  - Bilingual Arabic (`سيرفيسز ماراين لاند سي`) and English headlines.
-  - Amber CTA button (`#E8871E`) with chevron arrow + Sky Blue secondary button for 24/7 WhatsApp duty.
+  - Amber CTA button (`#E8871E`) with chevron arrow + Sky Blue secondary button.
   - Overlapping floating 4-metric bar in Deep Navy (`#0A2A5E`): 20+ Years GCC Experience, 1/8" - 12" Crimping, 100% Genuine OEM Spares, 24/7 Mobile Dispatch.
 - **Our Core Services (6 Clean Cards):**
-  - Pure white background with 6 clean cards featuring real photograph thumbnails, Ocean Teal icon badges, Almarai headings, concise 3-bullet technical checklists in Lato, and "LEARN MORE" links.
+  - Pure white background with 6 clean cards featuring real photograph thumbnails, Almarai headings, concise technical summaries in Lato, and "LEARN MORE" links.
 - **Trusted by Operators. Driven by Excellence:**
   - Split 2-column section on Light Grey (`#F2F4F7`) featuring real Salwa facility photography (`facility-salwa.jpg`) with floating 24/7 mobilization badge, paired with a 6-pillar capabilities grid.
 - **Industries We Serve:**
@@ -49,127 +79,34 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 - **Deep Navy Callout Banner:**
   - High-contrast banner with anchor icon, 24/7 dispatch reassurance, and Amber CTA button.
 - **Get in Touch & Fast RFQ:**
-  - Dual-column section on Light Grey (`#F2F4F7`) pairing a clean 5-field RFQ procurement form with an authoritative Contact Information Card detailing Salwa workshop hours, phone, email, and WhatsApp duty.
+  - Dual-column section on Light Grey (`#F2F4F7`) pairing a clean 5-field RFQ procurement form with an authoritative Contact Information Card detailing Salwa workshop hours, phone, and email.
 - **Deep Navy 4-Column Footer:**
-  - Complete footer in `#0A2A5E` with brand logo, Arabic title, quick links, technical services list, Salwa headquarters address, 24/7 hotline, and legal copyright bar.
+  - Complete footer in `#0A2A5E` with brand logo, quick links, technical services list, Salwa headquarters address, 24/7 hotline, and legal copyright bar.
+
+---
 
 ## [1.3.0] - 2026-11-13
 
 ### Changed & Refined
-- **Modern Calm Brand Typography:**
-  - Transitioned from aggressive display weights to calm, architectural engineering typography: `DM Sans` (Headings, weights 500/600) + `Inter` (Body text, weights 400/500).
-- **Eliminated AI/Neon Appearance:**
-  - Completely stripped out neon teal, glowing cyan, glowing amber, multiple competing gradients, and glowing pulse dots.
-  - Replaced with an understated, calm 2-tone palette: Deep Slate Navy (`#0F1E36`), Maritime Slate Accent (`#1E3A5F`), Crisp White (`#FFFFFF`), and Subtle Cool Gray Borders (`#E5E7EB`).
-- **Minimalist, Simple Footer:**
-  - Replaced crowded 4-column mega footer with a clean, centered minimal footer: brand mark, Salwa address, direct hotline, email, and copyright.
-- **Operational Capabilities Text Reduction:**
-  - Dramatically cut paragraph copy down to concise 3-bullet specification checklists per card (~15 words per division).
-- **Real Imagery Integration:**
-  - **Homepage Hero:** Real commercial container port vessel photograph (`hero-marine-port.jpg`) with matte dark scrim.
-  - **6 Service Division Cards:** Real photographs integrated into every single card (`service-hydraulics.jpg`, `service-chandelling.jpg`, `service-engineering.jpg`, `service-fuel-injection.jpg`, `service-generators.jpg`, `service-navigation.jpg`).
-  - **Salwa Facility Hub:** Real modern engineering workshop & warehouse photograph (`facility-salwa.jpg`).
-- **Built Dedicated Services Pages:**
-  - Created `page-services.php` (Services Overview Hub) with photography for all 6 divisions.
-  - Created `page-service-detail.php` with technical specification tables, supported brands, and dedicated inquiry forms.
-- **Responsive Optimization:**
-  - Fully responsive grid layouts across mobile (<480px), tablet (768px-960px), and desktop.
-
----
-
-## [2.1.0] - 2026-11-13
-
-### Fixed (14 Homepage Issues)
-1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
-2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
-3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
-4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
-5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
-6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
-7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
-8. **Colorful imagery** — reduced overlays let real photo colors show through.
-9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
-10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
-11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
-12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
-13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
-14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
+- Modern calm brand typography: `DM Sans` + `Inter`.
+- Stripped neon colors; replaced with calm 2-tone palette.
+- Minimalist footer and concise operational capabilities.
+- Real imagery integration and dedicated service templates foundation.
 
 ---
 
 ## [1.2.0] - 2026-11-13
 
 ### Added
-- **2026 Centered Architecture:**
-  - Redesigned homepage layout with symmetrical, centered hierarchy for high visual balance.
-  - Centered hero section with live status pill, bilingual Arabic/English headlines, and 4-column metric tiles.
-  - Centered 6-division services grid with bulleted technical checklists.
-  - Centered brand partner pills and Doha Salwa facility operational overview.
-  - Centered lean 5-field RFQ procurement form with instant submission feedback.
-- **2026 Scroll Animation Engine:**
-  - Vanilla JS `IntersectionObserver` in `assets/js/main.js` with staggered delay (`data-delay`) and fade-up reveals.
-  - Live pulse animations on status badge and floating WhatsApp button.
-  - Hover elevation and border accent transitions on cards.
-- **Content Condensation:**
-  - Stripped unnecessary AI/marketing filler, emphasizing raw specs, sizes (1/8" to 12"), brands, and direct contact numbers.
-
----
-
-## [2.1.0] - 2026-11-13
-
-### Fixed (14 Homepage Issues)
-1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
-2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
-3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
-4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
-5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
-6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
-7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
-8. **Colorful imagery** — reduced overlays let real photo colors show through.
-9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
-10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
-11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
-12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
-13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
-14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
+- Centered 2026 design architecture and scroll animation engine (`IntersectionObserver`).
+- Hover elevation and border accent transitions on cards.
+- Content condensation emphasizing raw specs, sizes (1/8" to 12"), and direct contact numbers.
 
 ---
 
 ## [1.1.0] - 2026-11-13
 
 ### Added
-- **Official Brand Color Palette:**
-  - Integrated into `:root` in `assets/css/custom.css` (`--color-brand-teal: #13948F`, `--color-steel-navy: #0B192C`, `--color-safety-amber: #EA580C`, `--color-action-gold: #D97706`).
-  - Registered natively in `functions.php` via `editor-color-palette` for Gutenberg / Block Editor compatibility.
-- **Master Navigation & Dropdown Support:**
-  - Dynamic `wp_nav_menu` with nested `.sub-menu` styling for the 6 core service divisions.
-  - Mobile hamburger toggle with accessible drawer state and nested inline submenus.
-- **Clean Structure & Sitemap Execution:**
-  - Structured pages for Home, About Us, Services (with 6 child divisions), Products, Brands, and Contact & RFQ.
-- **Git Version Control & Tracking:**
-  - Initialized repository with tailored `.gitignore` focused purely on theme and custom code.
-
----
-
-## [2.1.0] - 2026-11-13
-
-### Fixed (14 Homepage Issues)
-1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
-2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
-3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
-4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
-5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
-6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
-7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
-8. **Colorful imagery** — reduced overlays let real photo colors show through.
-9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
-10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
-11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
-12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
-13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
-14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
-
----
-
-## [1.0.0] - Initial Underscores Base
-- Initial base theme setup generated from Underscores (`_s`).
+- Official brand color palette foundation and Gutenberg palette support.
+- Master navigation and dropdown support for the 6 core services.
+- Clean structure and sitemap execution.

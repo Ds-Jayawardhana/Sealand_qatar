@@ -3,9 +3,10 @@
  * Template Name: Service Detail Template
  *
  * Dedicated individual service template showing real photography, specifications, and fast RFQ.
+ * Version 2.1.0 - Clean modern layout, no Arabic, no WhatsApp, Almarai + Lato typography.
  *
  * @package SealandQatar
- * @version 2.0.0
+ * @version 2.1.0
  */
 
 get_header();
@@ -107,34 +108,34 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 
 <main id="primary" class="site-main">
 
-	<!-- Hero Header -->
-	<div class="service-detail-hero text-center">
-		<div class="section-container">
-			<span class="section-label-calm" style="color:#94A3B8;">Division &bull; Qatar Operations</span>
-			<h1 class="hero-title-calm" style="font-size:2.2rem; margin-bottom:8px;"><?php echo esc_html( $data['title'] ); ?></h1>
-			<p class="hero-sub-calm" style="margin-bottom:0; max-width:680px;">
-				<?php echo esc_html( $data['tagline'] ); ?>
-			</p>
+	<!-- Hero Banner -->
+	<section class="page-hero" style="background-image: url('<?php echo esc_url( $assets_uri . 'hero-marine-port.jpg' ); ?>');">
+		<div class="page-hero-overlay"></div>
+		<div class="section-container page-hero-content">
+			<span class="section-pretitle">TECHNICAL DIVISION</span>
+			<h1 class="page-hero-title"><?php echo esc_html( $data['title'] ); ?></h1>
+			<p class="page-hero-desc"><?php echo esc_html( $data['tagline'] ); ?></p>
 		</div>
-	</div>
+	</section>
 
 	<!-- Main Content & Sidebar -->
-	<div class="service-detail-layout">
+	<div class="service-detail-layout" style="padding: 70px 0 90px; background: #FFFFFF;">
 		<div class="section-container">
 			<div class="service-detail-grid">
 				
 				<!-- Main Column -->
 				<div class="service-main-col">
-					<div class="service-feature-image-box">
-						<img src="<?php echo esc_url( $assets_uri . $data['image'] ); ?>" alt="<?php echo esc_attr( $data['title'] ); ?>">
+					<div class="service-featured-img-wrap">
+						<img src="<?php echo esc_url( $assets_uri . $data['image'] ); ?>" alt="<?php echo esc_attr( $data['title'] ); ?>" loading="lazy">
 					</div>
 
-					<h2 style="font-size:1.45rem; margin-bottom:12px;">Technical Overview</h2>
-					<p style="font-size:0.95rem; line-height:1.7; color:var(--color-text-body); margin-bottom:24px;">
+					<span class="section-pretitle">TECHNICAL OVERVIEW</span>
+					<h2 class="section-title" style="font-size: 2rem; margin-bottom: 16px;">Scope of Operations</h2>
+					<p class="section-lead" style="margin-bottom: 30px;">
 						<?php echo esc_html( $data['description'] ); ?>
 					</p>
 
-					<h3 style="font-size:1.2rem; margin-bottom:10px;">Capabilities &amp; Specifications</h3>
+					<h3 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; color: var(--color-charcoal);">Technical Specifications</h3>
 					<table class="service-spec-table">
 						<tbody>
 							<?php foreach ( $data['specs'] as $label => $val ) : ?>
@@ -146,9 +147,9 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 						</tbody>
 					</table>
 
-					<div style="background:var(--color-bg-light); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:18px 20px; margin-top:28px;">
-						<p style="margin:0; font-size:0.875rem;">
-							<strong>Urgent requirement?</strong> Our Salwa facility duty engineer is reachable 24/7 at <a href="tel:+97466073429" style="font-weight:600;">+974 6607 3429</a> or via <a href="https://wa.me/97466073429" target="_blank" rel="noopener noreferrer" style="font-weight:600;">WhatsApp</a>.
+					<div style="background: var(--color-light-grey); border-left: 3px solid var(--color-amber); border-radius: var(--radius-sm); padding: 20px 24px; margin-top: 32px;">
+						<p style="margin: 0; font-size: 1rem; color: var(--color-charcoal);">
+							<strong>Emergency Requirement?</strong> Our Salwa facility duty engineer is reachable 24/7 at <a href="tel:+97466073429" style="font-weight: 700; color: var(--color-navy);">+974 6607 3429</a> for direct port dispatch.
 						</p>
 					</div>
 				</div>
@@ -156,43 +157,44 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 				<!-- Sidebar RFQ Form -->
 				<div class="service-sidebar-col">
 					<div class="service-sidebar-card">
-						<h3 style="font-size:1.15rem; margin-bottom:6px;">Inquire for this Division</h3>
-						<p style="font-size:0.825rem; color:var(--color-text-light); margin-bottom:18px;">
-							Submit your part numbers, dimensions, or port location below.
+						<span class="section-pretitle" style="font-size: 0.8rem;">FAST INQUIRY</span>
+						<h3 style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; color: var(--color-charcoal);">Request Quotation</h3>
+						<p style="font-size: 0.9rem; color: var(--color-slate); margin-bottom: 20px;">
+							Submit your part numbers, dimensions, or port location below for a response within 60 minutes.
 						</p>
 
-						<form id="sealand-rfq-form" class="rfq-form-calm text-left" action="#" method="post">
-							<div class="field-item" style="margin-bottom:12px;">
+						<form id="sealand-rfq-form" class="rfq-form text-left" action="#" method="post">
+							<div class="form-group">
 								<label for="rfq-name">Your Full Name *</label>
-								<input type="text" id="rfq-name" name="rfq_name" required placeholder="Captain / Chief Eng / Purchaser">
+								<input type="text" id="rfq-name" name="rfq_name" required placeholder="Captain / Chief Engineer / Purchaser">
 							</div>
 
-							<div class="field-item" style="margin-bottom:12px;">
+							<div class="form-group">
 								<label for="rfq-company">Company / Vessel IMO *</label>
-								<input type="text" id="rfq-company" name="rfq_company" required placeholder="Vessel or Company">
+								<input type="text" id="rfq-company" name="rfq_company" required placeholder="Vessel or Company Name">
 							</div>
 
-							<div class="field-item" style="margin-bottom:12px;">
-								<label for="rfq-phone">Phone / WhatsApp *</label>
+							<div class="form-group">
+								<label for="rfq-phone">Phone Number *</label>
 								<input type="tel" id="rfq-phone" name="rfq_phone" required placeholder="+974 ...">
 							</div>
 
 							<input type="hidden" id="rfq-service" name="rfq_service" value="<?php echo esc_attr( $data['title'] ); ?>">
 
-							<div class="field-item" style="margin-bottom:18px;">
+							<div class="form-group">
 								<label for="rfq-message">Specifications / Sizes / Port *</label>
 								<textarea id="rfq-message" name="rfq_message" rows="3" required placeholder="State dimensions, IMPA code, part numbers, or vessel ETA..."></textarea>
 							</div>
 
-							<button type="submit" class="btn-amber-submit" style="width:100%; justify-content:center;">
+							<button type="submit" class="btn-amber-submit" style="width: 100%; justify-content: center;">
 								Submit Inquiry &rarr;
 							</button>
 
-							<div id="rfq-status-message" class="rfq-status-calm" style="display:none; margin-top:12px;"></div>
+							<div id="rfq-status-message" class="rfq-status" style="display:none; margin-top: 14px;"></div>
 						</form>
 
-						<div style="border-top:1px solid var(--color-border); margin-top:20px; padding-top:14px; font-size:0.8rem; text-align:center;">
-							<span>Workshop Direct: <a href="mailto:sales@sealandqatar.com" style="font-weight:500;">sales@sealandqatar.com</a></span>
+						<div style="border-top: 1px solid var(--color-border); margin-top: 24px; padding-top: 16px; font-size: 0.85rem; text-align: center; color: var(--color-slate);">
+							<span>Direct Email: <a href="mailto:sales@sealandqatar.com" style="font-weight: 600; color: var(--color-navy);">sales@sealandqatar.com</a></span>
 						</div>
 					</div>
 				</div>
@@ -201,7 +203,22 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 		</div>
 	</div>
 
-</main><!-- #primary -->
+	<!-- Bottom Callout -->
+	<section class="callout-navy-banner">
+		<div class="section-container">
+			<div class="callout-flex" data-animate="fade-up">
+				<div class="callout-text-wrap">
+					<h3 class="callout-heading">Explore Our Other Marine Divisions</h3>
+					<p class="callout-sub">Browse our full range of marine engineering, ship chandelling, and hydraulic services.</p>
+				</div>
+				<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="btn-amber-callout">
+					View All Services &rarr;
+				</a>
+			</div>
+		</div>
+	</section>
+
+</main>
 
 <?php
 get_footer();
