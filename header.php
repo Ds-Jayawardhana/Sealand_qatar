@@ -3,7 +3,7 @@
  * The header for our theme
  *
  * @package SealandQatar
- * @version 2.3.0
+ * @version 2.4.0
  */
 
 ?>
@@ -61,39 +61,108 @@
 					</span>
 				</button>
 				<div class="nav-wrapper" id="nav-wrapper">
-					<?php
-					if ( has_nav_menu( 'menu-1' ) ) {
-						wp_nav_menu(
-							array(
-								'theme_location' => 'menu-1',
-								'menu_id'        => 'primary-menu',
-								'container'      => false,
-								'menu_class'     => 'nav-menu',
-							)
-						);
-					} else {
-						?>
-						<ul id="primary-menu" class="nav-menu">
-							<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a></li>
-							<li class="menu-item-has-children">
-								<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>">Services <span class="arrow-down">&#9662;</span></a>
-								<ul class="sub-menu">
-									<li><a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>">Hydraulic Services</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>">Ship Chandelling</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>">Marine Engineering</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>">Fuel Injection</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>">Generator Servicing</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>">Navigation Systems</a></li>
-								</ul>
-							</li>
-							<li><a href="<?php echo esc_url( home_url( '/products/' ) ); ?>">Products</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/brands/' ) ); ?>">Brands</a></li>
-							<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a></li>
-						</ul>
-						<?php
-					}
-					?>
+					<ul id="primary-menu" class="nav-menu">
+						<li class="<?php echo is_front_page() ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a>
+						</li>
+						<li class="<?php echo is_page( 'about-us' ) ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">About Us</a>
+						</li>
+
+						<!-- Services Mega Menu Parent -->
+						<li class="menu-item-has-children mega-menu-parent <?php echo ( is_page( 'services' ) || is_page( 'hydraulic-trading-services' ) || is_page( 'ship-chandelling' ) || is_page( 'marine-engineering' ) || is_page( 'fuel-injection' ) || is_page( 'generator-servicing' ) || is_page( 'navigation-systems' ) ) ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="mega-trigger-link">
+								<span>Services</span>
+								<span class="mega-arrow">&#9662;</span>
+							</a>
+							
+							<!-- Mega Dropdown Panel (Categorized Vertical Columns + Featured Visual Card) -->
+							<div class="mega-dropdown-panel">
+								<div class="mega-dropdown-grid">
+									
+									<!-- Column 1: Workshop & Engineering -->
+									<div class="mega-menu-col">
+										<span class="mega-col-title">WORKSHOP &amp; ENGINEERING</span>
+										<ul class="mega-vertical-list">
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Hydraulic Services &amp; Hoses</span>
+													<span class="mega-item-tag">1/8" – 12"</span>
+												</a>
+											</li>
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Marine Engineering &amp; Machining</span>
+												</a>
+											</li>
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/fuel-injection/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Diesel Fuel Injection Calibration</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+
+									<!-- Column 2: Fleet & Specialized Systems -->
+									<div class="mega-menu-col">
+										<span class="mega-col-title">FLEET &amp; PORT SYSTEMS</span>
+										<ul class="mega-vertical-list">
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Ship Chandelling &amp; Deck Stores</span>
+													<span class="mega-item-tag">IMPA/ISSA</span>
+												</a>
+											</li>
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/generator-servicing/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Generator Servicing &amp; Standby</span>
+												</a>
+											</li>
+											<li>
+												<a href="<?php echo esc_url( home_url( '/services/navigation-systems/' ) ); ?>" class="mega-item-link">
+													<span class="mega-item-name">Navigation Radar &amp; Electronics</span>
+												</a>
+											</li>
+											<li class="mega-all-item">
+												<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="mega-view-all-btn">
+													View All 6 Core Divisions &rarr;
+												</a>
+											</li>
+										</ul>
+									</div>
+
+									<!-- Column 3: Featured Visual Card -->
+									<div class="mega-featured-col">
+										<div class="mega-featured-card">
+											<div class="mega-card-img-wrap">
+												<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/service-hydraulics.jpg' ); ?>" alt="Featured Hydraulic Crimping">
+											</div>
+											<div class="mega-card-overlay"></div>
+											<div class="mega-card-body">
+												<span class="mega-card-badge">FEATURED</span>
+												<h4 class="mega-card-title">Hydraulic Hose Assemblies</h4>
+												<p class="mega-card-desc">1/8" to 12" high-pressure crimping with 24/7 mobile workshop dispatch across all Qatar commercial ports.</p>
+												<a href="<?php echo esc_url( home_url( '/services/hydraulic-trading-services/' ) ); ?>" class="mega-card-link">
+													Explore Division &rarr;
+												</a>
+											</div>
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</li>
+
+						<li class="<?php echo is_page( 'products' ) ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/products/' ) ); ?>">Products</a>
+						</li>
+						<li class="<?php echo is_page( 'brands' ) ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/brands/' ) ); ?>">Brands</a>
+						</li>
+						<li class="<?php echo is_page( 'contact' ) ? 'current-menu-item' : ''; ?>">
+							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a>
+						</li>
+					</ul>
 				</div>
 			</nav>
 

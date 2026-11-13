@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Theme version - bumped systematically with each release.
-	define( '_S_VERSION', '2.3.0' );
+	define( '_S_VERSION', '2.4.0' );
 }
 
 /**

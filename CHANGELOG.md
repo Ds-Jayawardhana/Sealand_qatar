@@ -5,6 +5,24 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.4.0] - 2026-11-13
+
+### Changed (Services Mega Menu Dropdown)
+- **Reference-Matched 3-Column Services Mega Menu Layout:**
+  - Replaced flat/horizontal navigation dropdown with a rich, categorized 3-column Mega Menu exactly matching user-provided reference inspiration (`media_1794556206577_46c72068.jpg`).
+  - **Category Columns:**
+    - `WORKSHOP & ENGINEERING`: Vertical list including *Hydraulic Services & Hoses* (with `1/8" – 12"` tag), *Marine Engineering & Machining*, and *Diesel Fuel Injection Calibration*.
+    - `FLEET & PORT SYSTEMS`: Vertical list including *Ship Chandelling & Deck Stores* (with `IMPA/ISSA` tag), *Generator Servicing & Standby*, *Navigation Radar & Electronics*, and direct *View All 6 Core Divisions &rarr;* link.
+    - **Featured Visual Card (Right Side):** High-resolution photography of hydraulic workshop operations with subtle zoom hover effect, `FEATURED` badge, title, concise description, and `Explore Division &rarr;` link.
+  - **Interaction & Polish:**
+    - Parent navigation item displays clean dropdown chevron that rotates 180° on hover.
+    - Active / hovered nav item highlights with warm rounded pill background (`#FFF7ED`) and amber brand text (`#E8871E`), directly mirroring the reference design.
+    - Each menu link features soft horizontal slide (`transform: translateX(4px)`) and pill highlight on hover.
+    - Floating panel engineered with rounded corners (`border-radius: 18px`), deep subtle elevation shadow (`rgba(10, 42, 94, 0.14)`), smooth ease-out entry animation, and an invisible 16px hover bridge preventing accidental closing.
+    - Full responsive fallback ensuring clean vertical accordion navigation on tablet and mobile viewports.
+
+---
+
 ## [2.3.0] - 2026-11-13
 
 ### Added (Complete Favicons & Comprehensive SEO Suite)

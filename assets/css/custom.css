@@ -284,7 +284,240 @@ img {
 	color: var(--color-slate-light);
 }
 
-/* Dropdown */
+/* ==========================================================================
+   MEGA MENU DROPDOWN (Reference-Matched: Categorized Columns + Featured Card)
+   ========================================================================== */
+.main-navigation .mega-menu-parent {
+	position: relative;
+}
+
+.main-navigation .mega-trigger-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: var(--radius-sm);
+	transition: all var(--transition);
+}
+
+.main-navigation .mega-arrow {
+	font-size: 0.75rem;
+	color: var(--color-slate-light);
+	transition: transform var(--transition);
+}
+
+.main-navigation .mega-menu-parent:hover .mega-trigger-link {
+	background-color: #FFF7ED;
+	color: var(--color-amber);
+}
+
+.main-navigation .mega-menu-parent:hover .mega-arrow {
+	transform: rotate(180deg);
+	color: var(--color-amber);
+}
+
+/* Mega Dropdown Floating Container */
+.mega-dropdown-panel {
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%) translateY(14px);
+	background: #FFFFFF;
+	border-radius: 18px;
+	border: 1px solid var(--color-border);
+	box-shadow: 0 20px 50px rgba(10, 42, 94, 0.14);
+	padding: 32px 36px;
+	width: 860px;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+	z-index: 1000;
+}
+
+/* Invisible bridge prevents closing when cursor moves to dropdown */
+.mega-dropdown-panel::before {
+	content: '';
+	position: absolute;
+	top: -16px;
+	left: 0;
+	right: 0;
+	height: 16px;
+}
+
+.main-navigation .mega-menu-parent:hover .mega-dropdown-panel {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateX(-50%) translateY(0);
+}
+
+/* Mega Dropdown Grid */
+.mega-dropdown-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1.35fr;
+	gap: 32px;
+	align-items: stretch;
+}
+
+.mega-menu-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.mega-col-title {
+	font-family: var(--font-heading);
+	font-size: 0.78rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-amber);
+	margin-bottom: 16px;
+	display: block;
+}
+
+.mega-vertical-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.mega-item-link {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	border-radius: var(--radius-sm);
+	color: var(--color-charcoal);
+	font-family: var(--font-heading);
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: all 0.2s ease;
+}
+
+.mega-item-link:hover {
+	background: #FFF7ED;
+	color: var(--color-amber-hover);
+	transform: translateX(4px);
+}
+
+.mega-item-tag {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--color-teal);
+	background: var(--color-teal-light);
+	padding: 2px 7px;
+	border-radius: 4px;
+	letter-spacing: 0.02em;
+}
+
+.mega-view-all-btn {
+	display: inline-block;
+	margin-top: 12px;
+	font-family: var(--font-heading);
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--color-navy);
+	border-bottom: 2px solid var(--color-amber);
+	padding-bottom: 2px;
+	transition: all 0.2s ease;
+}
+
+.mega-view-all-btn:hover {
+	color: var(--color-amber);
+	padding-left: 4px;
+}
+
+/* Featured Visual Card (Right side) */
+.mega-featured-card {
+	position: relative;
+	border-radius: 14px;
+	overflow: hidden;
+	height: 100%;
+	min-height: 250px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	box-shadow: var(--shadow-sm);
+}
+
+.mega-card-img-wrap {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.mega-card-img-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.4s ease;
+}
+
+.mega-featured-card:hover .mega-card-img-wrap img {
+	transform: scale(1.05);
+}
+
+.mega-card-overlay {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(10, 42, 94, 0.15) 0%, rgba(7, 28, 64, 0.92) 100%);
+	z-index: 2;
+}
+
+.mega-card-body {
+	position: relative;
+	z-index: 3;
+	padding: 22px;
+	color: #FFFFFF;
+}
+
+.mega-card-badge {
+	font-family: var(--font-heading);
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-amber);
+	display: block;
+	margin-bottom: 4px;
+}
+
+.mega-card-title {
+	font-family: var(--font-heading);
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: #FFFFFF;
+	margin-bottom: 6px;
+}
+
+.mega-card-desc {
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	color: #CBD5E1;
+	line-height: 1.45;
+	margin-bottom: 12px;
+}
+
+.mega-card-link {
+	font-family: var(--font-heading);
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--color-amber);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	transition: color 0.2s ease;
+}
+
+.mega-card-link:hover {
+	color: #FFFFFF;
+}
+
+/* Fallback Standard Dropdown */
 .main-navigation .sub-menu {
 	position: absolute;
 	top: 100%;
