@@ -5,6 +5,26 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.1.0] - 2026-11-13
+
+### Fixed (14 Homepage Issues)
+1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
+2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
+3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
+4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
+5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
+6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
+7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
+8. **Colorful imagery** — reduced overlays let real photo colors show through.
+9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
+10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
+11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
+12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
+13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
+14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
+
+---
+
 ## [2.0.0] - 2026-11-13
 
 ### Major Redesign from Zero (Kedex Maritime & GWC Logistics Inspiration)
@@ -57,6 +77,26 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.1.0] - 2026-11-13
+
+### Fixed (14 Homepage Issues)
+1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
+2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
+3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
+4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
+5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
+6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
+7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
+8. **Colorful imagery** — reduced overlays let real photo colors show through.
+9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
+10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
+11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
+12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
+13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
+14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
+
+---
+
 ## [1.2.0] - 2026-11-13
 
 ### Added
@@ -75,6 +115,26 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.1.0] - 2026-11-13
+
+### Fixed (14 Homepage Issues)
+1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
+2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
+3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
+4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
+5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
+6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
+7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
+8. **Colorful imagery** — reduced overlays let real photo colors show through.
+9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
+10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
+11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
+12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
+13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
+14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
+
+---
+
 ## [1.1.0] - 2026-11-13
 
 ### Added
@@ -88,6 +148,26 @@ The project adheres to [Semantic Versioning](https://semver.org/).
   - Structured pages for Home, About Us, Services (with 6 child divisions), Products, Brands, and Contact & RFQ.
 - **Git Version Control & Tracking:**
   - Initialized repository with tailored `.gitignore` focused purely on theme and custom code.
+
+---
+
+## [2.1.0] - 2026-11-13
+
+### Fixed (14 Homepage Issues)
+1. **Logo un-compressed** — increased to `height: 56px` with `object-fit: contain`, no squishing.
+2. **No Arabic text** — removed all Arabic fonts, text, and `dir="rtl"` from header, hero, footer.
+3. **Service card icons no longer clipped** — set `overflow: visible` on `.kedex-card`, removed `card-icon-badge` overlay approach. Clean card design.
+4. **RFQ button height reduced** — compact `padding: 10px 22px` on `.btn-amber-cta`.
+5. **Hero overlay reduced** — opacity lowered from `0.94` to `0.72`/`0.55` gradient, showing more of the colorful port photo.
+6. **Stats bar repositioned** — moved from floating inside hero to a standalone `stats-bar-section` between hero and services with clean navy background and amber stat numbers.
+7. **WhatsApp buttons removed** — stripped from header, hero, footer, and contact section. Professional enterprise presentation.
+8. **Colorful imagery** — reduced overlays let real photo colors show through.
+9. **Simpler text** — replaced bullet lists with short one-line descriptions on service cards; shortened hero copy.
+10. **Reduced overlay opacities** — hero overlay, industry cards all set to lighter gradients.
+11. **Re-confirmed fonts** — verified `Almarai` (headings 300/400/700/800) + `Lato` (body 300/400/700/900) in both `functions.php` enqueue and CSS variables.
+12. **Blue/Teal color clash fixed** — section pretitles now use Amber (#E8871E) instead of Teal, avoiding blue-over-teal clash. Teal reserved for icon backgrounds only.
+13. **Bigger font sizes** — base body `17px`, hero title `3.75rem`, section title `2.5rem`, card title `1.3rem`, card description `1rem`.
+14. **Company name after logo** — added `<span class="brand-name-text">Sealand Marine Services</span>` next to logo in header with Almarai 800 weight.
 
 ---
 
