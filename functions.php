@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Theme version - bumped systematically with each release.
-	define( '_S_VERSION', '2.6.0' );
+	define( '_S_VERSION', '2.6.1' );
 }
 
 /**
@@ -203,6 +203,16 @@ function sealandqatar_scripts() {
 	// Sealand Qatar Main Interactive Script
 	wp_enqueue_script( 'sealandqatar-main', get_template_directory_uri() . '/assets/js/main.js', array(), _S_VERSION, true );
 
+	// Localize AJAX parameters for RFQ form submissions
+	wp_localize_script(
+		'sealandqatar-main',
+		'sealand_ajax',
+		array(
+			'ajax_url' => admin_url( 'admin-ajax.php' ),
+			'nonce'    => wp_create_nonce( 'sealand_rfq_nonce' ),
+		)
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -240,5 +250,15 @@ if ( defined( 'JETPACK__VERSION' ) ) {
  * SEO, Meta Tags, Favicons & Schema.org JSON-LD Structured Data Engine.
  */
 require get_template_directory() . '/inc/seo.php';
+
+/**
+ * Service Division Selector Meta Box.
+ */
+require get_template_directory() . '/inc/service-meta.php';
+
+/**
+ * RFQ & Contact Form AJAX Email Handler & Lead Storage.
+ */
+require get_template_directory() . '/inc/rfq-handler.php';
 
 

@@ -178,6 +178,10 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 				
 				<div class="rfq-form-card">
 					<form id="sealand-rfq-form" class="rfq-form" action="#" method="post">
+						<!-- Anti-Spam Honeypot Field -->
+						<div style="display:none !important;" aria-hidden="true">
+							<input type="text" name="sealand_honey_check" tabindex="-1" autocomplete="off">
+						</div>
 						<div class="form-row-2">
 							<div class="form-group">
 								<label for="rfq-name">Full Name *</label>

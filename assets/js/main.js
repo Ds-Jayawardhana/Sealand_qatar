@@ -64,39 +64,89 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	}
 
-	// 3. RFQ Form Submission Handler
-	const rfqForm = document.getElementById('sealand-rfq-form');
-	const rfqStatus = document.getElementById('rfq-status-message');
+	// 3. Real AJAX RFQ Form Submission Handler (marketing@sealandqatar.com & sales@sealandqatar.com)
+	const rfqForms = document.querySelectorAll('.rfq-form');
 
-	if (rfqForm && rfqStatus) {
-		rfqForm.addEventListener('submit', function (e) {
+	rfqForms.forEach(function (form) {
+		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 
-			const submitBtn = rfqForm.querySelector('button[type="submit"]');
-			const originalBtnHtml = submitBtn.innerHTML;
+			const submitBtn = form.querySelector('button[type="submit"]');
+			const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Submit';
+			const statusEl = form.querySelector('.rfq-status') || form.parentElement.querySelector('.rfq-status');
 
-			submitBtn.disabled = true;
-			submitBtn.innerHTML = '<span>Processing RFQ...</span>';
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.innerHTML = '<span>Transmitting RFQ to Sealand Desk...</span>';
+			}
 
-			const clientName = document.getElementById('rfq-name').value || 'Customer';
-			const companyName = document.getElementById('rfq-company').value || '';
-			const rfqServiceSelect = document.getElementById('rfq-service');
-			const serviceVal = rfqServiceSelect ? rfqServiceSelect.value : 'Marine Technical Service';
+			if (statusEl) {
+				statusEl.style.display = 'none';
+				statusEl.className = 'rfq-status';
+			}
 
-			setTimeout(function () {
-				submitBtn.disabled = false;
-				submitBtn.innerHTML = originalBtnHtml;
+			const formData = new FormData(form);
+			formData.append('action', 'sealand_submit_rfq');
+			if (window.sealand_ajax && window.sealand_ajax.nonce) {
+				formData.append('nonce', window.sealand_ajax.nonce);
+			}
+			formData.append('page_url', window.location.href);
 
-				rfqStatus.innerHTML = `
-					<strong>✓ RFQ Received Successfully!</strong> Thank you <em>${clientName}</em> ${companyName ? '(' + companyName + ')' : ''}.
-					Our Doha duty engineering team has received your request regarding <strong>${serviceVal}</strong> and will contact you within 60 minutes.
-				`;
-				rfqStatus.style.display = 'block';
+			const ajaxUrl = (window.sealand_ajax && window.sealand_ajax.ajax_url) ? window.sealand_ajax.ajax_url : '/wp-admin/admin-ajax.php';
 
-				rfqForm.reset();
-			}, 700);
+			fetch(ajaxUrl, {
+				method: 'POST',
+				body: formData
+			})
+			.then(function (response) {
+				return response.json();
+			})
+			.then(function (res) {
+				if (submitBtn) {
+					submitBtn.disabled = false;
+					submitBtn.innerHTML = originalBtnHtml;
+				}
+
+				if (res && res.success) {
+					const clientName = form.querySelector('input[name="rfq_name"]') ? form.querySelector('input[name="rfq_name"]').value : 'Customer';
+					if (statusEl) {
+						statusEl.innerHTML = `
+							<div style="background: #E8F5E9; border-left: 4px solid #0F9B8E; color: #1B5E20; padding: 14px 18px; border-radius: 4px; font-size: 0.95rem; line-height: 1.5;">
+								<strong style="color: #0A2A5E; font-size: 1.05rem; display: block; margin-bottom: 4px;">✓ Quotation Request Dispatched!</strong>
+								Thank you <em>${clientName}</em>. Your inquiry has been routed to our commercial desks at <strong>marketing@sealandqatar.com</strong> &amp; <strong>sales@sealandqatar.com</strong>. Our duty technical team will review your specifications and reply within 60 minutes.
+							</div>
+						`;
+						statusEl.style.display = 'block';
+					}
+					form.reset();
+				} else {
+					const errMsg = (res && res.data && res.data.message) ? res.data.message : 'An error occurred while submitting your inquiry. Please call +974 6607 3429.';
+					if (statusEl) {
+						statusEl.innerHTML = `
+							<div style="background: #FFEBEE; border-left: 4px solid #D32F2F; color: #C62828; padding: 14px 18px; border-radius: 4px; font-size: 0.95rem; line-height: 1.5;">
+								<strong>Submission Notice:</strong> ${errMsg}
+							</div>
+						`;
+						statusEl.style.display = 'block';
+					}
+				}
+			})
+			.catch(function (err) {
+				if (submitBtn) {
+					submitBtn.disabled = false;
+					submitBtn.innerHTML = originalBtnHtml;
+				}
+				if (statusEl) {
+					statusEl.innerHTML = `
+						<div style="background: #FFF3E0; border-left: 4px solid #E8871E; color: #E65100; padding: 14px 18px; border-radius: 4px; font-size: 0.95rem; line-height: 1.5;">
+							Your request could not be sent online at this moment. Please email directly to <a href="mailto:sales@sealandqatar.com" style="color: #0A2A5E; font-weight: 700;">sales@sealandqatar.com</a> or call duty dispatch at <a href="tel:+97466073429" style="color: #0A2A5E; font-weight: 700;">+974 6607 3429</a>.
+						</div>
+					`;
+					statusEl.style.display = 'block';
+				}
+			});
 		});
-	}
+	});
 
 	// 4. Header Scroll Shadow Effect
 	const siteHeader = document.getElementById('masthead');

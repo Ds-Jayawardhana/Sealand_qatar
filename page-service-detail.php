@@ -102,8 +102,112 @@ $services_data = array(
 	),
 );
 
-// Fallback to Hydraulics if slug not matched
-$data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug ] : $services_data['hydraulic-trading-services'];
+// Intelligent Multi-Tiered Division Resolution
+$service_key = '';
+
+// 1. Check WordPress Admin explicit selection (_sealand_service_key)
+if ( is_singular() ) {
+	$service_key = get_post_meta( get_the_ID(), '_sealand_service_key', true );
+}
+
+// 2. Check query parameter override (?service=ship-chandelling)
+if ( empty( $service_key ) && ! empty( $_GET['service'] ) ) {
+	$service_key = sanitize_key( $_GET['service'] );
+}
+
+// 3. Exact slug match
+if ( empty( $service_key ) || ! isset( $services_data[ $service_key ] ) ) {
+	if ( isset( $services_data[ $current_slug ] ) ) {
+		$service_key = $current_slug;
+	}
+}
+
+// 4. Check common slug aliases
+if ( empty( $service_key ) || ! isset( $services_data[ $service_key ] ) ) {
+	$aliases = array(
+		// Chandelling
+		'ship-chandelling'                  => 'ship-chandelling',
+		'chandelling'                       => 'ship-chandelling',
+		'ship-chandelling-deck-stores'      => 'ship-chandelling',
+		'ship-chandelling-marine-supply'    => 'ship-chandelling',
+		'deck-stores'                       => 'ship-chandelling',
+		'marine-supply'                     => 'ship-chandelling',
+		'chandelling-services'              => 'ship-chandelling',
+
+		// Marine Engineering
+		'marine-engineering'                => 'marine-engineering',
+		'engineering'                       => 'marine-engineering',
+		'marine-engineering-machining'      => 'marine-engineering',
+		'marine-engineering-fabrication'    => 'marine-engineering',
+		'machining'                         => 'marine-engineering',
+		'fabrication'                       => 'marine-engineering',
+		'engineering-machining'             => 'marine-engineering',
+
+		// Fuel Injection
+		'fuel-injection'                    => 'fuel-injection',
+		'diesel-fuel-injection'             => 'fuel-injection',
+		'fuel-injection-spare-parts'        => 'fuel-injection',
+		'fuel-injection-calibration'        => 'fuel-injection',
+		'diesel-fuel-injection-calibration' => 'fuel-injection',
+		'diesel-injection'                  => 'fuel-injection',
+
+		// Generator Servicing
+		'generator-servicing'               => 'generator-servicing',
+		'generator-servicing-repair'        => 'generator-servicing',
+		'generator-servicing-standby'       => 'generator-servicing',
+		'generator-repair'                  => 'generator-servicing',
+		'generators'                        => 'generator-servicing',
+		'generator'                         => 'generator-servicing',
+
+		// Navigation Systems
+		'navigation-systems'                => 'navigation-systems',
+		'navigation-radar-electronics'      => 'navigation-systems',
+		'navigation-vessel-traffic'         => 'navigation-systems',
+		'navigation-vessel-traffic-systems' => 'navigation-systems',
+		'navigation'                        => 'navigation-systems',
+		'radar'                             => 'navigation-systems',
+		'radar-systems'                     => 'navigation-systems',
+
+		// Hydraulics
+		'hydraulic-trading-services'        => 'hydraulic-trading-services',
+		'hydraulic-services-hoses'          => 'hydraulic-trading-services',
+		'hydraulic-services'                => 'hydraulic-trading-services',
+		'hydraulics'                        => 'hydraulic-trading-services',
+		'hydraulic'                         => 'hydraulic-trading-services',
+		'hoses'                             => 'hydraulic-trading-services',
+	);
+
+	if ( isset( $aliases[ $current_slug ] ) ) {
+		$service_key = $aliases[ $current_slug ];
+	}
+}
+
+// 5. Intelligent Regex Keyword Search on Page Title + Slug
+if ( empty( $service_key ) || ! isset( $services_data[ $service_key ] ) ) {
+	$page_title = is_singular() ? get_the_title() : '';
+	$haystack   = strtolower( $page_title . ' ' . $current_slug );
+
+	if ( preg_match( '/(chandel|deck\s*store|provision|marine\s*supply)/i', $haystack ) ) {
+		$service_key = 'ship-chandelling';
+	} elseif ( preg_match( '/(engineer|machin|fabricat|lathe|turning)/i', $haystack ) ) {
+		$service_key = 'marine-engineering';
+	} elseif ( preg_match( '/(fuel|inject|diesel\s*pump|common\s*rail)/i', $haystack ) ) {
+		$service_key = 'fuel-injection';
+	} elseif ( preg_match( '/(generator|genset|alternator|power\s*standby)/i', $haystack ) ) {
+		$service_key = 'generator-servicing';
+	} elseif ( preg_match( '/(navigat|radar|vts|ais|vessel\s*traffic|radio|cctv)/i', $haystack ) ) {
+		$service_key = 'navigation-systems';
+	} elseif ( preg_match( '/(hydraul|hose|crimp|swag|fitting)/i', $haystack ) ) {
+		$service_key = 'hydraulic-trading-services';
+	}
+}
+
+// 6. Safe fallback to Hydraulics only if no keyword matched
+if ( empty( $service_key ) || ! isset( $services_data[ $service_key ] ) ) {
+	$service_key = 'hydraulic-trading-services';
+}
+
+$data = $services_data[ $service_key ];
 ?>
 
 <main id="primary" class="site-main">
@@ -164,6 +268,11 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 						</p>
 
 						<form id="sealand-rfq-form" class="rfq-form text-left" action="#" method="post">
+							<!-- Anti-Spam Honeypot Field -->
+							<div style="display:none !important;" aria-hidden="true">
+								<input type="text" name="sealand_honey_check" tabindex="-1" autocomplete="off">
+							</div>
+
 							<div class="form-group">
 								<label for="rfq-name">Your Full Name *</label>
 								<input type="text" id="rfq-name" name="rfq_name" required placeholder="Captain / Chief Engineer / Purchaser">
@@ -172,6 +281,11 @@ $data = isset( $services_data[ $current_slug ] ) ? $services_data[ $current_slug
 							<div class="form-group">
 								<label for="rfq-company">Company / Vessel IMO *</label>
 								<input type="text" id="rfq-company" name="rfq_company" required placeholder="Vessel or Company Name">
+							</div>
+
+							<div class="form-group">
+								<label for="rfq-email">Email Address *</label>
+								<input type="email" id="rfq-email" name="rfq_email" required placeholder="name@company.com">
 							</div>
 
 							<div class="form-group">

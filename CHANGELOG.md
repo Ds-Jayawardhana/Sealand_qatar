@@ -5,6 +5,32 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.6.1] - 2026-11-16
+
+### Added & Fixed (Form Email Dispatcher to Marketing & Sales + Resilient Sub-Service Detail Page Engine)
+- **Real-Time RFQ & Contact Form Dispatcher (`inc/rfq-handler.php`):**
+  - Implemented asynchronous AJAX submission handler for all quote and contact forms across the website (`front-page.php`, `page-contact.php`, `page-products.php`, `page-service-detail.php`).
+  - Automatically dispatches branded HTML inquiry emails simultaneously to BOTH client-specified email inboxes:
+    1. `marketing@sealandqatar.com`
+    2. `sales@sealandqatar.com`
+  - Formatted responsive email template with Sealand Marine header, tabular client details (Name, Vessel/Company, Phone, Email, Division, Scope/Message, Submission Time, Page URL), and direct one-click email reply button.
+  - Implemented **Database Lead Storage (`sealand_inquiry` CPT)** with WordPress Admin menu "Inquiries (RFQ)", ensuring zero leads are ever lost even if an email SMTP server encounters transient delivery issues.
+  - Added anti-spam honeypot security verification and CSRF token nonces (`sealand_rfq_nonce`).
+- **Resilient Multi-Tiered Sub-Service Detail Page Engine (`page-service-detail.php` & `inc/service-meta.php`):**
+  - Resolved live site migration bug where creating sub-service pages with the "Service Detail Template" always fell back to showing Hydraulic Trading & Services.
+  - Added multi-tiered resolution engine supporting:
+    1. WP Admin explicit dropdown selector (`_sealand_service_key`).
+    2. URL query parameter override (`?service=...`).
+    3. Exact slug matching.
+    4. Comprehensive slug alias dictionary (handling `-machining`, `-deck-stores`, `-services`, etc.).
+    5. Intelligent regex keyword search across both the page title and URL slug (matching keywords: `chandel`, `engineer`, `fuel`, `generator`, `navigat`, `hydraul`).
+    6. Default fallback.
+  - Added "Sealand Service Division Selector" metabox to WordPress Page editor for seamless point-and-click division assignment on live sites.
+  - Added missing email input field and honeypot field to `page-service-detail.php` RFQ sidebar.
+- **Cache Invalidation:** Bumped `_S_VERSION` to `2.6.1` in `style.css` and `functions.php`.
+
+---
+
 ## [2.6.0] - 2026-11-13
 
 ### Fixed & Changed (Purple Button Elimination & Ocean Teal Bottom CTA Section)
