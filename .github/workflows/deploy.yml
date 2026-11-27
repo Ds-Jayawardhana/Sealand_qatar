@@ -53,18 +53,13 @@ jobs:
             echo "::error title=Secret Missing::Neither secrets.PRIVATE_KEY, secrets.SSH_PRIVATE_KEY, vars.PRIVATE_KEY, nor vars.SSH_PRIVATE_KEY was found!"
             echo "❌ **ERROR: Private Key is missing from GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
             echo "Please go to: https://github.com/Ds-Jayawardhana/Sealand_qatar/settings/secrets/actions/new" >> $GITHUB_STEP_SUMMARY
-            echo "Create a repository secret named **PRIVATE_KEY** and paste your GoDaddy private key into it." >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
-          
-          echo "Key found from source: $KEY_SOURCE"
-          echo "::notice title=Key Found::Private key found from source: $KEY_SOURCE"
           
           mkdir -p ~/.ssh
           printf "%s\n" "$RAW_KEY" > /tmp/ssh_key
           chmod 600 /tmp/ssh_key
           
-          # Pass key into GITHUB_ENV so downstream steps can use the resolved key
           echo "DEPLOY_KEY<<EOF" >> $GITHUB_ENV
           printf "%s\n" "$RAW_KEY" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
@@ -73,31 +68,26 @@ jobs:
           FIRST_LINE=$(head -n 1 /tmp/ssh_key)
           LAST_LINE=$(tail -n 1 /tmp/ssh_key)
           
-          echo "::notice title=Key Info::Lines: $KEY_LINES | Header: $FIRST_LINE | Footer: $LAST_LINE"
-          echo "- **Key Source:** \`$KEY_SOURCE\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Key Line Count:** $KEY_LINES lines" >> $GITHUB_STEP_SUMMARY
-          echo "- **Key Header:** \`$FIRST_LINE\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Key Footer:** \`$LAST_LINE\`" >> $GITHUB_STEP_SUMMARY
+          echo "::notice title=Key Info::Lines: $KEY_LINES | Source: $KEY_SOURCE"
           
           echo "Testing SSH connection to 1322052.us26.myftpupload.com..."
           ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null
           
-          SSH_OUTPUT=$(ssh -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH_AUTH_SUCCESS ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1; ls -ld html/wp-content/themes/sealandqatar 2>&1" 2>&1 || true)
+          SSH_OUTPUT=$(ssh -vv -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH_AUTH_SUCCESS ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1; ls -ld html/wp-content/themes/sealandqatar 2>&1" 2>&1 || true)
           
           echo "$SSH_OUTPUT"
           
           if echo "$SSH_OUTPUT" | grep -q "SSH_AUTH_SUCCESS"; then
             echo "::notice title=SSH Status::SSH Connected Successfully!"
             echo "✅ **SSH Connection Successful!**" >> $GITHUB_STEP_SUMMARY
-            echo '```text' >> $GITHUB_STEP_SUMMARY
-            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
-            echo '```' >> $GITHUB_STEP_SUMMARY
           else
-            echo "::error title=SSH Failed::SSH authentication or connection failed: $SSH_OUTPUT"
+            # Extract last 5 lines of SSH error for annotation
+            SHORT_ERR=$(echo "$SSH_OUTPUT" | grep -iE 'permission denied|fatal|error|refused|timed out|disconnect' | tail -n 3 | tr '\n' ' | ')
+            if [ -z "$SHORT_ERR" ]; then
+              SHORT_ERR=$(echo "$SSH_OUTPUT" | tail -n 3 | tr '\n' ' | ')
+            fi
+            echo "::error title=SSH Failed::$SHORT_ERR"
             echo "❌ **SSH Connection Failed!**" >> $GITHUB_STEP_SUMMARY
-            echo '```text' >> $GITHUB_STEP_SUMMARY
-            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
-            echo '```' >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
           rm -f /tmp/ssh_key
