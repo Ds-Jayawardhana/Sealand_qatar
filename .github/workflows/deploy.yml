@@ -28,8 +28,11 @@ jobs:
           echo "target_dest=$DEST" >> $GITHUB_OUTPUT
           echo "Target deployment directory: $DEST"
 
-      - name: Setup Deployment Key
+      - name: Inspect Secret Key & Test SSH Handshake
+        id: test_ssh
         run: |
+          echo "### Secret & SSH Verification" >> $GITHUB_STEP_SUMMARY
+          
           RAW_KEY="${{ secrets.PRIVATE_KEY }}"
           if [ -z "$RAW_KEY" ]; then
             RAW_KEY="${{ secrets.SSH_PRIVATE_KEY }}"
@@ -37,17 +40,48 @@ jobs:
           
           if [ -z "$RAW_KEY" ]; then
             echo "::error title=Secret Missing::secrets.PRIVATE_KEY is missing from GitHub Secrets!"
+            echo "❌ **secrets.PRIVATE_KEY is missing!**" >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
+          
+          mkdir -p ~/.ssh
+          printf "%s\n" "$RAW_KEY" > /tmp/ssh_key
+          chmod 600 /tmp/ssh_key
           
           echo "DEPLOY_KEY<<EOF" >> $GITHUB_ENV
           printf "%s\n" "$RAW_KEY" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
+          
+          # Test if key is unencrypted
+          FP=$(ssh-keygen -y -P "" -f /tmp/ssh_key 2>&1 || true)
+          if echo "$FP" | grep -q "incorrect passphrase"; then
+            echo "::error title=Passphrase Required::The PRIVATE_KEY in GitHub Secrets is still encrypted with a passphrase!"
+            echo "❌ **The PRIVATE_KEY in GitHub Secrets is still encrypted with a passphrase!** Please paste the unencrypted key into GitHub Secrets." >> $GITHUB_STEP_SUMMARY
+            exit 1
+          else
+            echo "::notice title=Key Valid::Private key is unencrypted: $FP"
+            echo "✅ **Private key is valid and unencrypted!** ($FP)" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          echo "Testing connection to 1322052.us26.myftpupload.com..."
+          ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null || true
+          
+          TEST_HOST_1=$(ssh -vv -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_272ce35f3c_1322052@1322052.us26.myftpupload.com "exit" 2>&1 || true)
+          echo "Host 1 Output: $TEST_HOST_1"
+          
+          # Choose working host
+          WORKING_HOST="1322052.us26.myftpupload.com"
+          if echo "$TEST_HOST_1" | grep -iq "timed out"; then
+            echo "Host 1 timed out, trying ssh.myftpupload.com..."
+            WORKING_HOST="1322052.us26.ssh.myftpupload.com"
+          fi
+          echo "SELECTED_HOST=$WORKING_HOST" >> $GITHUB_ENV
+          echo "::notice title=Selected Host::Using host $WORKING_HOST"
 
       - name: Synchronize Files with GoDaddy WordPress Hosting Server
         uses: godaddy-wordpress/gd-wordpress-deployer@v1
         with:
-          remote_host: "1322052.us26.myftpupload.com"
+          remote_host: ${{ env.SELECTED_HOST }}
           ssh_user: "git_deployer_272ce35f3c_1322052"
           ssh_private_key: ${{ env.DEPLOY_KEY }}
           deployment_dest: ${{ steps.resolve_dest.outputs.target_dest }}
