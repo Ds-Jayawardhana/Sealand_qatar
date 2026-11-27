@@ -28,6 +28,54 @@ jobs:
           echo "target_dest=$DEST" >> $GITHUB_OUTPUT
           echo "Target deployment directory: $DEST"
 
+      - name: Check SSH Key & Connection Diagnostics
+        id: diag
+        run: |
+          echo "### GoDaddy Deployment Diagnostics" >> $GITHUB_STEP_SUMMARY
+          
+          # Check if secret is populated
+          RAW_KEY="${{ secrets.PRIVATE_KEY }}"
+          if [ -z "$RAW_KEY" ]; then
+            echo "❌ **ERROR: `secrets.PRIVATE_KEY` is EMPTY or NOT FOUND in GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
+            echo "Please add the secret in GitHub: Settings -> Secrets and variables -> Actions -> PRIVATE_KEY" >> $GITHUB_STEP_SUMMARY
+            echo "Private key secret is missing."
+            exit 1
+          fi
+          
+          mkdir -p ~/.ssh
+          echo "$RAW_KEY" > /tmp/ssh_key
+          # Fix potential windows CRLF and ensure trailing newline
+          sed -i 's/\r$//' /tmp/ssh_key
+          sed -i -e '$a\' /tmp/ssh_key
+          chmod 600 /tmp/ssh_key
+          
+          KEY_LINES=$(wc -l < /tmp/ssh_key)
+          FIRST_LINE=$(head -n 1 /tmp/ssh_key)
+          LAST_LINE=$(tail -n 1 /tmp/ssh_key)
+          
+          echo "- **Key Line Count:** $KEY_LINES lines" >> $GITHUB_STEP_SUMMARY
+          echo "- **Key Header:** \`$FIRST_LINE\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **Key Footer:** \`$LAST_LINE\`" >> $GITHUB_STEP_SUMMARY
+          
+          echo "Testing SSH connection to 1322052.us26.myftpupload.com..."
+          ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null
+          
+          SSH_OUTPUT=$(ssh -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH CONNECTED ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1; ls -ld html/wp-content/themes/sealandqatar 2>&1" 2>&1 || true)
+          
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          
+          echo "$SSH_OUTPUT"
+          
+          if echo "$SSH_OUTPUT" | grep -q "SSH CONNECTED"; then
+            echo "✅ **SSH Connection Successful!**" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "❌ **SSH Connection Failed!**" >> $GITHUB_STEP_SUMMARY
+            echo "Error details above. Check that the public key matching this private key is added to GoDaddy Managed WordPress." >> $GITHUB_STEP_SUMMARY
+          fi
+          rm -f /tmp/ssh_key
+
       - name: Synchronize Files with GoDaddy WordPress Hosting Server
         uses: godaddy-wordpress/gd-wordpress-deployer@v1
         with:
