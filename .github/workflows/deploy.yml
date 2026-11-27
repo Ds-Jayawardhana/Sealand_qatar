@@ -34,21 +34,47 @@ jobs:
           echo "### GoDaddy Deployment Diagnostics" >> $GITHUB_STEP_SUMMARY
           
           RAW_KEY="${{ secrets.PRIVATE_KEY }}"
+          KEY_SOURCE="secrets.PRIVATE_KEY"
+          
           if [ -z "$RAW_KEY" ]; then
-            echo "::error title=Secret Missing::secrets.PRIVATE_KEY is EMPTY or NOT FOUND in GitHub Secrets!"
-            echo "❌ **ERROR: \`secrets.PRIVATE_KEY\` is EMPTY or NOT FOUND in GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
+            RAW_KEY="${{ secrets.SSH_PRIVATE_KEY }}"
+            KEY_SOURCE="secrets.SSH_PRIVATE_KEY"
+          fi
+          if [ -z "$RAW_KEY" ]; then
+            RAW_KEY="${{ vars.PRIVATE_KEY }}"
+            KEY_SOURCE="vars.PRIVATE_KEY"
+          fi
+          if [ -z "$RAW_KEY" ]; then
+            RAW_KEY="${{ vars.SSH_PRIVATE_KEY }}"
+            KEY_SOURCE="vars.SSH_PRIVATE_KEY"
+          fi
+          
+          if [ -z "$RAW_KEY" ]; then
+            echo "::error title=Secret Missing::Neither secrets.PRIVATE_KEY, secrets.SSH_PRIVATE_KEY, vars.PRIVATE_KEY, nor vars.SSH_PRIVATE_KEY was found!"
+            echo "❌ **ERROR: Private Key is missing from GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
+            echo "Please go to: https://github.com/Ds-Jayawardhana/Sealand_qatar/settings/secrets/actions/new" >> $GITHUB_STEP_SUMMARY
+            echo "Create a repository secret named **PRIVATE_KEY** and paste your GoDaddy private key into it." >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
+          
+          echo "Key found from source: $KEY_SOURCE"
+          echo "::notice title=Key Found::Private key found from source: $KEY_SOURCE"
           
           mkdir -p ~/.ssh
           printf "%s\n" "$RAW_KEY" > /tmp/ssh_key
           chmod 600 /tmp/ssh_key
+          
+          # Pass key into GITHUB_ENV so downstream steps can use the resolved key
+          echo "DEPLOY_KEY<<EOF" >> $GITHUB_ENV
+          printf "%s\n" "$RAW_KEY" >> $GITHUB_ENV
+          echo "EOF" >> $GITHUB_ENV
           
           KEY_LINES=$(wc -l < /tmp/ssh_key)
           FIRST_LINE=$(head -n 1 /tmp/ssh_key)
           LAST_LINE=$(tail -n 1 /tmp/ssh_key)
           
           echo "::notice title=Key Info::Lines: $KEY_LINES | Header: $FIRST_LINE | Footer: $LAST_LINE"
+          echo "- **Key Source:** \`$KEY_SOURCE\`" >> $GITHUB_STEP_SUMMARY
           echo "- **Key Line Count:** $KEY_LINES lines" >> $GITHUB_STEP_SUMMARY
           echo "- **Key Header:** \`$FIRST_LINE\`" >> $GITHUB_STEP_SUMMARY
           echo "- **Key Footer:** \`$LAST_LINE\`" >> $GITHUB_STEP_SUMMARY
@@ -81,6 +107,6 @@ jobs:
         with:
           remote_host: "1322052.us26.myftpupload.com"
           ssh_user: "git_deployer_c2a5a520dd_1322052"
-          ssh_private_key: ${{ secrets.PRIVATE_KEY }}
+          ssh_private_key: ${{ env.DEPLOY_KEY }}
           deployment_dest: ${{ steps.resolve_dest.outputs.target_dest }}
           enable_health_check: "no"
