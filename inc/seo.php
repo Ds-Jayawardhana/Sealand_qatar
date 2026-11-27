@@ -209,13 +209,13 @@ function sealandqatar_seo_title( $title_parts ) {
 		'about-us'                   => 'About Us | Sealand Marine Services Doha Qatar',
 		'services'                   => 'Marine & Industrial Technical Services | Sealand Qatar',
 		'hydraulic-trading-services' => 'Hydraulic Hose Crimping (1/8" to 12") & Trading | Sealand Qatar',
-		'ship-chandelling'           => 'Ship Chandelling & Deck Stores (IMPA/ISSA) | Sealand Qatar',
-		'marine-engineering'         => 'Marine Engineering, Lathe Machining & Gas Calibration | Sealand Qatar',
+		'ship-chandelling'           => 'Ship Chandelling, Marine Lubricants & Cabin Stores | Sealand Qatar',
+		'marine-engineering'         => 'Boat Engine Repair, Marine Engineering & HVAC Gases | Sealand Qatar',
 		'fuel-injection'             => 'Diesel Fuel Injection Pump Calibration & Testing | Sealand Qatar',
 		'generator-servicing'        => 'Marine Generator Overhaul & Standby Rental | Sealand Qatar',
 		'navigation-systems'         => 'Marine Radar, AIS & Navigation Electronics | Sealand Qatar',
-		'products'                   => 'Marine Products, Hydraulic Hoses & Spares | Sealand Qatar',
-		'brands'                     => 'Authorized Marine Brands & OEM Partners | Sealand Qatar',
+		'products'                   => 'Marine Products, Lubricants, Refrigerant Gases & Chemicals | Sealand Qatar',
+		'brands'                     => 'Authorized Marine Brands | Shell, Mobil, Castrol, Eaton, CAT | Sealand Qatar',
 		'contact'                    => 'Contact & 24/7 Fast RFQ | Sealand Marine Services Doha',
 	);
 
@@ -244,19 +244,19 @@ function sealandqatar_seo_meta_tags() {
 
 	$descriptions = array(
 		'about-us'                   => 'Established in Salwa Industrial Area, Doha, Sealand Marine Services provides two decades of maritime engineering excellence, 24/7 port dispatch, and certified workshop facilities.',
-		'services'                   => 'Comprehensive marine engineering divisions in Qatar: 1/8" to 12" hydraulic hose crimping, ship chandelling, diesel fuel injection calibration, and generator servicing.',
+		'services'                   => 'Comprehensive marine engineering divisions in Qatar: boat engine repair, 1/8" to 12" hydraulic hose crimping, ship chandelling, marine lubricants, and refrigerant gas supply.',
 		'hydraulic-trading-services' => 'Qatar hydraulic workshop specializing in 1/8" to 12" high-pressure hose crimping, stainless steel fittings, valves, flanges, and 24/7 mobile port dispatch.',
-		'ship-chandelling'           => 'Complete marine deck and engine stores to IMPA and ISSA standards. Mooring ropes, anchors, safety equipment, and provisions delivered berthside across Qatar ports.',
-		'marine-engineering'         => 'Precision lathe machining, milling, fixed gas detection calibration certificates, marine HVAC repairs, and certified structural welding in Doha, Qatar.',
+		'ship-chandelling'           => 'Ship chandelling across Qatar ports: Caltex, Shell, Castrol, Mobil marine lubricants, industrial cleaning chemicals, descalers, marine mattresses, bed linen, and IMPA/ISSA stores.',
+		'marine-engineering'         => 'Certified boat engine repair in Qatar, marine diesel overhauls, HVAC refrigerant gas supply (R32, R22, R410, R404, R417), lathe machining, and structural welding in Doha.',
 		'fuel-injection'             => 'Diesel injection pump calibration test benches, common-rail injector diagnostics, and genuine OEM parts for Bosch, Delphi, Denso, and Zexel in Qatar.',
-		'generator-servicing'        => 'Marine prime and auxiliary diesel generator overhauls, alternator rewinding, AVR regulation, and heavy-duty standby rental units across Qatar.',
+		'generator-servicing'        => 'Marine prime and auxiliary diesel generator overhauls, boat engine servicing, alternator rewinding, AVR regulation, and heavy-duty rental units across Qatar.',
 		'navigation-systems'         => 'Marine radar (X-band & S-band), AIS transponders, GPS, radio direction finders, and bridge consoles with authorized warranty support in Qatar.',
-		'products'                   => 'Authorized stocking distributor of hydraulic components, 1/8" to 12" hoses, IMPA/ISSA marine stores, and genuine OEM diesel spares in Salwa, Doha.',
-		'brands'                     => 'Authorized distributor for Eaton, IMM Hydraulics, Vitillo, Cast S.p.A., Bosch, Delphi, Denso, Caterpillar, Cummins, Perkins, and Yanmar in Qatar.',
+		'products'                   => 'Stocking distributor of marine lubricants (Shell, Mobil, Castrol, Caltex), refrigerant gases (R32, R22, R410, R404), industrial descalers, marine mattresses, and 1/8" to 12" hydraulic hoses in Doha.',
+		'brands'                     => 'Authorized supplier for Shell Marine, Mobil, Castrol, Caltex, Eaton Hydraulics, Bosch Diesel, CAT, Cummins, Perkins, Yanmar, IMM, and Vitillo in Qatar.',
 		'contact'                    => 'Contact Sealand Marine Services 24/7 emergency hotline +974 6607 3429 or visit our workshop at Street 25, Gate-02, Salwa Industrial Area, Doha, Qatar.',
 	);
 
-	$default_desc = 'Sealand Marine Services provides certified marine engineering, 1/8" to 12" hydraulic hose crimping, ship chandelling, diesel fuel injection calibration, and 24/7 mobile port dispatch in Doha, Qatar.';
+	$default_desc = 'Sealand Marine Services provides certified marine engineering, boat engine repair, marine lubricants, refrigerant gases, industrial chemicals, and 1/8" to 12" hydraulic hose crimping in Doha, Qatar.';
 	$desc = ( ! $is_home && isset( $descriptions[ $slug ] ) ) ? $descriptions[ $slug ] : $default_desc;
 
 	$current_url = $is_home ? home_url( '/' ) : get_permalink();
@@ -269,9 +269,9 @@ function sealandqatar_seo_meta_tags() {
 	<link rel="dns-prefetch" href="//fonts.googleapis.com">
 	<link rel="dns-prefetch" href="//fonts.gstatic.com">
 
-	<!-- SEO Meta Tags -->
+	<!-- SEO & GEO Meta Tags -->
 	<meta name="description" content="<?php echo esc_attr( $desc ); ?>">
-	<meta name="keywords" content="marine services qatar, hydraulic hose crimping doha, ship chandelling qatar, marine engineering salwa, fuel injection calibration doha, generator servicing qatar, hamad port marine supplies, eaton hydraulics qatar, impa marine stores doha">
+	<meta name="keywords" content="boat engine repair qatar, marine lubricants qatar, shell marine oil doha, mobil marine lube oil, castrol marine lubricants, caltex delo qatar, refrigerant gas supplier qatar, r32 r22 r410 r404 r417 qatar, marine refrigerant oil doha, industrial descalers qatar, marine cleaning chemicals, heavy duty degreaser marine, tank cleaning chemicals qatar, marine mattress qatar, medicated mattress cabin stores qatar, cloth linen products marine doha, hydraulic hose crimping doha, ship chandelling qatar, marine engineering salwa, hamad port marine supplies, eaton hydraulics qatar, impa marine stores doha">
 	<link rel="canonical" href="<?php echo esc_url( $current_url ); ?>">
 	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 

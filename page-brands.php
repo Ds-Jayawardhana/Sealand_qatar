@@ -98,6 +98,34 @@ $brands = array(
 		'desc'     => 'Renowned Japanese marine commercial auxiliary genset and propulsion engines, marine fuel systems, and seawater cooling components.',
 		'stocked'  => 'Seawater pump impellers, fuel valves, filters, gaskets',
 	),
+	array(
+		'name'     => 'Shell Marine',
+		'origin'   => 'UK / Netherlands',
+		'category' => 'Marine Lubricants',
+		'desc'     => 'Global market leader in marine engine lubricants. Full inventory of Shell Gadinia, Rimula, Tellus hydraulic oils, and Alexia cylinder oils.',
+		'stocked'  => 'Trunk piston engine oils, hydraulic oils, gear oils, greases',
+	),
+	array(
+		'name'     => 'Mobil Marine (ExxonMobil)',
+		'origin'   => 'USA',
+		'category' => 'Marine Lubricants',
+		'desc'     => 'World-renowned high-performance synthetic and mineral marine oils including Mobilgard, Mobil Delvac, and Mobil DTE hydraulic fluids.',
+		'stocked'  => 'Mobilgard series, DTE 10/20 Excel, SHC synthetic lubricants',
+	),
+	array(
+		'name'     => 'Castrol Marine (bp)',
+		'origin'   => 'UK',
+		'category' => 'Marine Lubricants',
+		'desc'     => 'Premium marine propulsion and auxiliary engine lubricants including Castrol TLX Plus, Hyspin hydraulic fluids, and Alpha marine gear oils.',
+		'stocked'  => 'TLX Plus engine oils, Hyspin AWS, Alpha SP gear oils',
+	),
+	array(
+		'name'     => 'Caltex / Chevron Marine',
+		'origin'   => 'USA',
+		'category' => 'Marine Lubricants',
+		'desc'     => 'Trusted international supplier of marine heavy lubricants engineered for high thermal stress, including Delo Marine and Taro crosshead oils.',
+		'stocked'  => 'Delo 1000/4000 marine oils, Taro cylinder lubricants, greases',
+	),
 );
 ?>
 
@@ -122,7 +150,7 @@ $brands = array(
 					<span class="stat-label">Factory Genuine</span>
 				</div>
 				<div class="stat-card">
-					<span class="stat-number">12+</span>
+					<span class="stat-number">16+</span>
 					<span class="stat-label">Global Principals</span>
 				</div>
 				<div class="stat-card">

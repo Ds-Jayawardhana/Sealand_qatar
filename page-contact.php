@@ -73,7 +73,11 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 							<select id="rfq-service" name="rfq_service" required>
 								<option value="" disabled selected>Select Division...</option>
 								<option value="Hydraulic Trading & Services">Hydraulic Trading &amp; Services (1/8" to 12" Crimping)</option>
-								<option value="Ship Chandelling & Deck Stores">Ship Chandelling &amp; Deck Stores (IMPA/ISSA)</option>
+								<option value="Boat Engine Repair & Engineering">Boat &amp; Marine Engine Repair</option>
+								<option value="Ship Chandelling & Deck Stores">Ship Chandelling (Cabin Stores, Mattresses &amp; Linen)</option>
+								<option value="Marine Lubricants & Oils">Marine Lubricants &amp; Lube Oils (Caltex, Shell, Castrol, Mobil)</option>
+								<option value="Refrigerant Gas & Oils">Refrigerant Gases (R32, R22, R410, R404, R417) &amp; Oils</option>
+								<option value="Cleaning Chemicals">Marine Cleaning Chemicals (Descalers, Degreasers, Tank Cleaners)</option>
 								<option value="Marine Engineering & Fabrication">Marine Engineering &amp; Machining</option>
 								<option value="Diesel Fuel Injection Calibration">Diesel Fuel Injection Calibration</option>
 								<option value="Generator Servicing & Standby Rental">Generator Servicing &amp; Standby Rental</option>

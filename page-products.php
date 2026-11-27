@@ -104,7 +104,91 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 					</div>
 				</div>
 
-				<!-- Category 3: Fuel Injection -->
+				<!-- Category 3: Marine Lubricants -->
+				<div class="product-cat-card">
+					<div class="product-cat-thumb">
+						<img src="<?php echo esc_url( $assets_uri . 'hero-marine-port.jpg' ); ?>" alt="Marine Lubricants and Lube Oils Qatar" loading="lazy">
+					</div>
+					<div class="product-cat-body">
+						<h3 class="product-cat-title">Marine Lubricants &amp; Lube Oils</h3>
+						<ul class="product-items-list">
+							<li>Leading international brand marine engine &amp; system oils in drums &amp; IBCs</li>
+							<li>Slow, medium &amp; high-speed trunk piston &amp; crosshead cylinder oils</li>
+							<li>High-viscosity marine hydraulic oils, heavy gear oils &amp; stern tube oils</li>
+							<li>Synthetic marine compressor oils, heat transfer fluids &amp; greases</li>
+							<li>Prompt berthside delivery to Hamad Port, Ras Laffan, Mesaieed &amp; Doha Port</li>
+						</ul>
+						<div class="product-cat-footer">
+							<span style="font-size: 0.85rem; font-weight: 700; color: var(--color-navy);">Brands: Caltex, Shell, Castrol, Mobil</span>
+							<a href="#rfq" class="card-learn-more">Request Quote &rarr;</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Category 4: Refrigerant Gas & Oils -->
+				<div class="product-cat-card">
+					<div class="product-cat-thumb">
+						<img src="<?php echo esc_url( $assets_uri . 'service-engineering.jpg' ); ?>" alt="Marine Refrigerant Gas and Refrigeration Oils" loading="lazy">
+					</div>
+					<div class="product-cat-body">
+						<h3 class="product-cat-title">Refrigerant Gases &amp; Refrigerant Oils</h3>
+						<ul class="product-items-list">
+							<li>Certified virgin refrigerant gases: <strong>R32, R22, R410A, R404A, R417A</strong></li>
+							<li>Disposable cylinders and refillable marine recovery cylinders in stock</li>
+							<li>Mineral, alkylbenzene, and synthetic POE / PAG refrigeration compressor oils</li>
+							<li>Leak detectors, digital manifolds, charging hoses &amp; recovery equipment</li>
+							<li>Full compliance with Qatar environmental &amp; maritime safety standards</li>
+						</ul>
+						<div class="product-cat-footer">
+							<span style="font-size: 0.85rem; font-weight: 700; color: var(--color-navy);">Gases: R32, R22, R410, R404, R417</span>
+							<a href="#rfq" class="card-learn-more">Request Quote &rarr;</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Category 5: Cleaning Chemicals -->
+				<div class="product-cat-card">
+					<div class="product-cat-thumb">
+						<img src="<?php echo esc_url( $assets_uri . 'facility-salwa.jpg' ); ?>" alt="Industrial Marine Cleaning Chemicals" loading="lazy">
+					</div>
+					<div class="product-cat-body">
+						<h3 class="product-cat-title">Marine Cleaning &amp; Industrial Chemicals</h3>
+						<ul class="product-items-list">
+							<li>Industrial descalers for boilers, evaporators &amp; cooling water systems</li>
+							<li>Heavy-duty solvent &amp; water-based engine room degreasers</li>
+							<li>Cargo hold cleaners, tank cleaning chemicals &amp; carbon removers</li>
+							<li>Heat exchanger cleaning chemicals, air cooler cleaners &amp; rust converters</li>
+							<li>MSDS certified, non-corrosive &amp; MARPOL compliant chemical formulas</li>
+						</ul>
+						<div class="product-cat-footer">
+							<span style="font-size: 0.85rem; font-weight: 700; color: var(--color-navy);">Scope: Descalers, Degreasers, Tank Cleaners</span>
+							<a href="#rfq" class="card-learn-more">Request Quote &rarr;</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Category 6: Cabin Stores & Mattresses -->
+				<div class="product-cat-card">
+					<div class="product-cat-thumb">
+						<img src="<?php echo esc_url( $assets_uri . 'service-chandelling.jpg' ); ?>" alt="Marine Mattresses and Cabin Stores" loading="lazy">
+					</div>
+					<div class="product-cat-body">
+						<h3 class="product-cat-title">Cabin Stores, Mattresses &amp; Linen</h3>
+						<ul class="product-items-list">
+							<li>Marine mattresses: IMO fire-retardant spring, foam &amp; custom bunk sizes</li>
+							<li>Medicated mattresses &amp; orthopedic sleep support for vessel crews</li>
+							<li>Cloth &amp; linen products: 100% cotton bed sheets, duvet covers &amp; pillowcases</li>
+							<li>Heavy-duty bath towels, crew blankets &amp; galley chef/steward wear</li>
+							<li>Cabin hardware, galley utensils, laundry supplies &amp; messroom consumables</li>
+						</ul>
+						<div class="product-cat-footer">
+							<span style="font-size: 0.85rem; font-weight: 700; color: var(--color-navy);">Category: Cabin Stores, Mattresses &amp; Linen</span>
+							<a href="#rfq" class="card-learn-more">Request Quote &rarr;</a>
+						</div>
+					</div>
+				</div>
+
+				<!-- Category 7: Fuel Injection -->
 				<div class="product-cat-card">
 					<div class="product-cat-thumb">
 						<img src="<?php echo esc_url( $assets_uri . 'service-fuel-injection.jpg' ); ?>" alt="Diesel Fuel Injection Spares" loading="lazy">
@@ -125,16 +209,16 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 					</div>
 				</div>
 
-				<!-- Category 4: Generator Spares -->
+				<!-- Category 8: Generator & Boat Engine Spares -->
 				<div class="product-cat-card">
 					<div class="product-cat-thumb">
-						<img src="<?php echo esc_url( $assets_uri . 'service-generators.jpg' ); ?>" alt="Generator Spares and Maintenance Kits" loading="lazy">
+						<img src="<?php echo esc_url( $assets_uri . 'service-generators.jpg' ); ?>" alt="Generator Spares and Boat Engine Parts" loading="lazy">
 					</div>
 					<div class="product-cat-body">
-						<h3 class="product-cat-title">Generator &amp; Engine Spares</h3>
+						<h3 class="product-cat-title">Generator &amp; Boat Engine Spares</h3>
 						<ul class="product-items-list">
 							<li>OEM filtration kits (oil, fuel, air, coolant &amp; water separators)</li>
-							<li>Engine top-end and major overhaul gasket sets &amp; cylinder liners</li>
+							<li>Boat &amp; marine engine overhaul kits, cylinder liners &amp; pistons</li>
 							<li>Automatic voltage regulators (AVR), diodes &amp; exciter modules</li>
 							<li>Heavy-duty 24V starter motors, charging alternators &amp; senders</li>
 							<li>Exhaust flexible joints, turbocharger spares &amp; seawater pump impellers</li>
@@ -210,8 +294,12 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 								<option value="" disabled selected>Select Category...</option>
 								<option value="Hydraulic Hoses & Fittings">Hydraulic Hoses &amp; Fittings (1/8" to 12")</option>
 								<option value="Deck & Engine Stores (IMPA/ISSA)">Deck &amp; Engine Stores (IMPA/ISSA)</option>
+								<option value="Marine Lubricants & Oils">Marine Lubricants &amp; Lube Oils (Caltex, Shell, Castrol, Mobil)</option>
+								<option value="Refrigerant Gas & Oils">Refrigerant Gases (R32, R22, R410, R404, R417) &amp; Oils</option>
+								<option value="Cleaning Chemicals">Marine Cleaning Chemicals (Descalers, Degreasers, Tank Cleaners)</option>
+								<option value="Cabin Stores, Mattresses & Linen">Cabin Stores, Mattresses &amp; Linen Products</option>
 								<option value="Diesel Fuel Injection Spares">Diesel Fuel Injection Spares (Bosch, Delphi, Denso)</option>
-								<option value="Generator & Engine Parts">Generator &amp; Engine Parts (CAT, Cummins, Perkins)</option>
+								<option value="Generator & Boat Engine Spares">Generator &amp; Boat Engine Spares (CAT, Cummins, Perkins)</option>
 							</select>
 						</div>
 

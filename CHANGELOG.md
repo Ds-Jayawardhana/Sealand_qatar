@@ -5,6 +5,33 @@ The project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.8.0] - 2026-11-27
+
+### Added & Expanded (Marine Lubricants, Refrigerant Gases, Cleaning Chemicals, Cabin Mattresses & Boat Engine Repairs)
+- **Products Page Expansion (`page-products.php`):**
+  - Expanded product catalog from 4 categories to **8 balanced, high-converting divisions**:
+    1. *Hydraulic Components & Hoses* (1/8" to 12" Crimping, DIN fittings, SAE flanges)
+    2. *Deck & Engine Marine Stores* (IMPA/ISSA standard deck equipment & valves)
+    3. *Marine Lubricants & Oils* (Shell, Mobil, Castrol, Caltex engine oils, cylinder oils & greases)
+    4. *Refrigerant Gases & Oils* (R32, R22, R410A, R404A, R417A cylinders & POE compressor oils)
+    5. *Marine & Industrial Cleaning Chemicals* (Boiler descalers, heavy-duty degreasers, tank cleaning chemicals & heat exchanger scale removers)
+    6. *Cabin Stores, Mattresses & Linen Products* (IMO-certified marine mattresses, medicated orthopedic crew mattresses, 100% cotton bedding, towels & steward supplies)
+    7. *Diesel Fuel Injection Spares* (Bosch, Delphi, Denso, Zexel OEM injection components)
+    8. *Generator & Boat Engine Spares* (CAT, Cummins, Perkins, Yanmar engine overhaul kits)
+  - Updated the RFQ form category dropdown to include all 8 product divisions.
+- **Authorized Brands Expansion (`page-brands.php`):**
+  - Added 4 global marine lubricant principals: **Shell Marine**, **Mobil Marine (ExxonMobil)**, **Castrol Marine (bp)**, and **Caltex / Chevron Marine**.
+  - Updated global principal milestone from 12+ to **16+ Global Principals**.
+- **Service Detail & Technical Specs Updates (`page-service-detail.php`):**
+  - Updated *Ship Chandelling* division with explicit specifications for berthside marine lubricant deliveries, industrial cleaning chemicals, IMO certified marine mattresses, and crew linen stores.
+  - Updated *Marine Engineering* division with dedicated focus on **Boat Engine Repair** (inboard/outboard marine diesel overhauls, fuel timing, cylinder head servicing) and marine A/C refrigerant recovery and charging.
+- **SEO & GEO Expansion (`inc/seo.php`):**
+  - Added high-intent search keywords: `boat engine repair qatar`, `marine lubricants qatar`, `shell marine oil doha`, `refrigerant gas r404 r22 r32 r410`, `industrial descalers qatar`, `tank cleaning chemicals marine`, `marine mattress qatar`, and `medicated mattress cabin stores`.
+  - Updated dynamic meta titles and descriptions for Products, Brands, Marine Engineering, and Ship Chandelling.
+- **Cache Invalidation:** Bumped `_S_VERSION` to `2.8.0` in `style.css` and `functions.php`.
+
+---
+
 ## [2.7.0] - 2026-11-22
 
 ### Added & Changed (SEO Overhaul, Custom Sitemap.xml & Default WP Sitemap Removal)

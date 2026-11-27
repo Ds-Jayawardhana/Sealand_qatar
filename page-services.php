@@ -23,16 +23,16 @@ $services = array(
 	),
 	array(
 		'slug'    => 'ship-chandelling',
-		'title'   => 'Ship Chandelling & Deck Stores',
+		'title'   => 'Ship Chandelling & Marine Supply',
 		'image'   => 'service-chandelling.jpg',
-		'desc'    => 'Complete deck, engine, safety, and cabin supplies delivered berthside to IMPA and ISSA standards across all Qatar ports.',
+		'desc'    => 'Complete deck, engine & cabin stores, marine mattresses, Caltex/Shell/Mobil/Castrol lube oils, and cleaning chemicals delivered berthside.',
 		'brands'  => 'Hamad Port, Doha Port, Ras Laffan, Mesaieed',
 	),
 	array(
 		'slug'    => 'marine-engineering',
-		'title'   => 'Marine Engineering & Machining',
+		'title'   => 'Boat Engine Repair & Marine Engineering',
 		'image'   => 'service-engineering.jpg',
-		'desc'    => 'Precision lathe machining, milling, fixed gas detection calibration, marine HVAC repairs, and certified structural hull welding.',
+		'desc'    => 'Boat engine repairs, marine HVAC refrigerant gas charging (R32, R22, R410, R404), lathe machining, and certified hull welding.',
 		'brands'  => 'Salwa Machine Shop & On-Board Mobile Engineers',
 	),
 	array(

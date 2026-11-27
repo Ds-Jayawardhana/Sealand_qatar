@@ -108,11 +108,11 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 				<!-- Service 2 -->
 				<div class="kedex-card" data-animate="fade-up">
 					<div class="card-thumb-wrap">
-						<img src="<?php echo esc_url( $assets_uri . 'service-chandelling.jpg' ); ?>" alt="Ship Chandelling" loading="lazy">
+						<img src="<?php echo esc_url( $assets_uri . 'service-chandelling.jpg' ); ?>" alt="Ship Chandelling and Marine Supplies" loading="lazy">
 					</div>
 					<div class="card-content">
-						<h3 class="card-title">Ship Chandelling &amp; Stores</h3>
-						<p class="card-desc">Complete deck, engine, and safety supplies delivered berthside to IMPA/ISSA standards.</p>
+						<h3 class="card-title">Ship Chandelling &amp; Marine Supply</h3>
+						<p class="card-desc">Deck, engine &amp; cabin stores, marine mattresses, Caltex/Shell/Mobil lube oils, and cleaning chemicals.</p>
 						<a href="<?php echo esc_url( home_url( '/services/ship-chandelling/' ) ); ?>" class="card-learn-more">Learn More &rarr;</a>
 					</div>
 				</div>
@@ -120,11 +120,11 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 				<!-- Service 3 -->
 				<div class="kedex-card" data-animate="fade-up">
 					<div class="card-thumb-wrap">
-						<img src="<?php echo esc_url( $assets_uri . 'service-engineering.jpg' ); ?>" alt="Marine Engineering" loading="lazy">
+						<img src="<?php echo esc_url( $assets_uri . 'service-engineering.jpg' ); ?>" alt="Boat Engine Repair and Marine Engineering" loading="lazy">
 					</div>
 					<div class="card-content">
-						<h3 class="card-title">Marine Engineering</h3>
-						<p class="card-desc">Precision lathe machining, gas detection calibration, and certified hull welding.</p>
+						<h3 class="card-title">Boat Engine Repair &amp; Engineering</h3>
+						<p class="card-desc">Boat diesel engine overhauls, HVAC refrigerant gas charging (R32, R22, R410, R404), and precision lathe machining.</p>
 						<a href="<?php echo esc_url( home_url( '/services/marine-engineering/' ) ); ?>" class="card-learn-more">Learn More &rarr;</a>
 					</div>
 				</div>
@@ -352,14 +352,17 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 						</div>
 
 						<div class="form-group">
-							<label for="rfq-service">Service Required</label>
+							<label for="rfq-service">Service or Product Division</label>
 							<select id="rfq-service" name="rfq_service" required>
-								<option value="" disabled selected>Select a service...</option>
-								<option value="Hydraulic Trading & Services">Hydraulic Trading &amp; Services</option>
-								<option value="Ship Chandelling & Stores">Ship Chandelling &amp; Stores</option>
-								<option value="Marine Engineering">Marine Engineering</option>
-								<option value="Fuel Injection Calibration">Fuel Injection Calibration</option>
-								<option value="Generator Servicing & Rental">Generator Servicing &amp; Rental</option>
+								<option value="" disabled selected>Select a division...</option>
+								<option value="Hydraulic Trading & Services">Hydraulic Trading &amp; Services (1/8" to 12")</option>
+								<option value="Boat Engine Repair & Engineering">Boat &amp; Marine Engine Repair</option>
+								<option value="Ship Chandelling & Stores">Ship Chandelling (Cabin Stores, Mattresses &amp; Linen)</option>
+								<option value="Marine Lubricants & Oils">Marine Lubricants (Shell, Mobil, Castrol, Caltex)</option>
+								<option value="Refrigerant Gas & HVAC Oils">Refrigerant Gases (R32, R22, R410, R404) &amp; Oils</option>
+								<option value="Marine Cleaning Chemicals">Cleaning Chemicals (Descalers, Degreasers, Tank Cleaners)</option>
+								<option value="Fuel Injection Calibration">Diesel Fuel Injection Calibration</option>
+								<option value="Generator Servicing & Rental">Generator Servicing &amp; Standby Rental</option>
 								<option value="Navigation & Radar Systems">Navigation &amp; Radar Systems</option>
 							</select>
 						</div>
