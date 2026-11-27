@@ -50,9 +50,8 @@ jobs:
           fi
           
           if [ -z "$RAW_KEY" ]; then
-            echo "::error title=Secret Missing::Neither secrets.PRIVATE_KEY, secrets.SSH_PRIVATE_KEY, vars.PRIVATE_KEY, nor vars.SSH_PRIVATE_KEY was found!"
+            echo "::error title=Secret Missing::Neither secrets.PRIVATE_KEY nor secrets.SSH_PRIVATE_KEY was found!"
             echo "❌ **ERROR: Private Key is missing from GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
-            echo "Please go to: https://github.com/Ds-Jayawardhana/Sealand_qatar/settings/secrets/actions/new" >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
           
@@ -72,29 +71,31 @@ jobs:
           echo "Scanning host keys..."
           ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null || true
           
-          echo "Testing SSH connection..."
+          echo "Testing SSH deployer connection with non-interactive exit..."
           set +e
-          SSH_OUTPUT=$(ssh -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH_AUTH_SUCCESS ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1" 2>&1)
+          SSH_RAW_ERR=$(ssh -vv -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "exit" 2>&1)
           SSH_CODE=$?
           set -e
           
           echo "SSH Exit Code: $SSH_CODE"
-          echo "SSH Output:"
-          echo "$SSH_OUTPUT"
           
-          if [ $SSH_CODE -eq 0 ] && echo "$SSH_OUTPUT" | grep -q "SSH_AUTH_SUCCESS"; then
-            echo "::notice title=SSH Status::SSH Connected Successfully!"
-            echo "✅ **SSH Connection Successful!**" >> $GITHUB_STEP_SUMMARY
-            echo '```text' >> $GITHUB_STEP_SUMMARY
-            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
-            echo '```' >> $GITHUB_STEP_SUMMARY
+          if [ $SSH_CODE -eq 0 ]; then
+            echo "::notice title=SSH Status::SSH Authentication Succeeded!"
+            echo "✅ **SSH Authentication Succeeded!**" >> $GITHUB_STEP_SUMMARY
           else
-            echo "::error title=SSH Failed::SSH authentication failed (exit $SSH_CODE). Make sure your public key is added to GoDaddy!"
+            echo "SSH raw error log:"
+            echo "$SSH_RAW_ERR"
+            
+            AUTH_ERR=$(echo "$SSH_RAW_ERR" | grep -iE 'permission denied|auth fail|not allowed|interactive' | tail -n 2 | tr '\n' ' ')
+            if [ -z "$AUTH_ERR" ]; then
+              AUTH_ERR=$(echo "$SSH_RAW_ERR" | tail -n 2 | tr '\n' ' ')
+            fi
+            
+            echo "::error title=SSH Auth Failed::$AUTH_ERR"
             echo "❌ **SSH Connection Failed! (Exit Code: $SSH_CODE)**" >> $GITHUB_STEP_SUMMARY
             echo '```text' >> $GITHUB_STEP_SUMMARY
-            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
+            echo "$AUTH_ERR" >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
-            echo "👉 **Action Required:** Paste your public key into GoDaddy CI/CD / SSH settings: \`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH6eGbkAoz5+9tRlxGH9VVpalZBc8Rf+iYzEPAqOrt9e godaddy-wordpress-cicd\`" >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
           rm -f /tmp/ssh_key
