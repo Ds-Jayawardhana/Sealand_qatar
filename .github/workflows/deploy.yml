@@ -28,83 +28,27 @@ jobs:
           echo "target_dest=$DEST" >> $GITHUB_OUTPUT
           echo "Target deployment directory: $DEST"
 
-      - name: Check SSH Key & Connection Diagnostics
-        id: diag
+      - name: Setup Deployment Key
         run: |
-          echo "### GoDaddy Deployment Diagnostics" >> $GITHUB_STEP_SUMMARY
-          
           RAW_KEY="${{ secrets.PRIVATE_KEY }}"
-          KEY_SOURCE="secrets.PRIVATE_KEY"
-          
           if [ -z "$RAW_KEY" ]; then
             RAW_KEY="${{ secrets.SSH_PRIVATE_KEY }}"
-            KEY_SOURCE="secrets.SSH_PRIVATE_KEY"
-          fi
-          if [ -z "$RAW_KEY" ]; then
-            RAW_KEY="${{ vars.PRIVATE_KEY }}"
-            KEY_SOURCE="vars.PRIVATE_KEY"
-          fi
-          if [ -z "$RAW_KEY" ]; then
-            RAW_KEY="${{ vars.SSH_PRIVATE_KEY }}"
-            KEY_SOURCE="vars.SSH_PRIVATE_KEY"
           fi
           
           if [ -z "$RAW_KEY" ]; then
-            echo "::error title=Secret Missing::Neither secrets.PRIVATE_KEY nor secrets.SSH_PRIVATE_KEY was found!"
-            echo "❌ **ERROR: Private Key is missing from GitHub Secrets!**" >> $GITHUB_STEP_SUMMARY
+            echo "::error title=Secret Missing::secrets.PRIVATE_KEY is missing from GitHub Secrets!"
             exit 1
           fi
-          
-          mkdir -p ~/.ssh
-          printf "%s\n" "$RAW_KEY" > /tmp/ssh_key
-          chmod 600 /tmp/ssh_key
           
           echo "DEPLOY_KEY<<EOF" >> $GITHUB_ENV
           printf "%s\n" "$RAW_KEY" >> $GITHUB_ENV
           echo "EOF" >> $GITHUB_ENV
-          
-          KEY_LINES=$(wc -l < /tmp/ssh_key)
-          echo "::notice title=Key Info::Lines: $KEY_LINES | Source: $KEY_SOURCE"
-          echo "- **Key Source:** \`$KEY_SOURCE\`" >> $GITHUB_STEP_SUMMARY
-          echo "- **Key Lines:** $KEY_LINES" >> $GITHUB_STEP_SUMMARY
-          
-          echo "Scanning host keys..."
-          ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null || true
-          
-          echo "Testing SSH deployer connection with non-interactive exit..."
-          set +e
-          SSH_RAW_ERR=$(ssh -vv -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "exit" 2>&1)
-          SSH_CODE=$?
-          set -e
-          
-          echo "SSH Exit Code: $SSH_CODE"
-          
-          if [ $SSH_CODE -eq 0 ]; then
-            echo "::notice title=SSH Status::SSH Authentication Succeeded!"
-            echo "✅ **SSH Authentication Succeeded!**" >> $GITHUB_STEP_SUMMARY
-          else
-            echo "SSH raw error log:"
-            echo "$SSH_RAW_ERR"
-            
-            AUTH_ERR=$(echo "$SSH_RAW_ERR" | grep -iE 'permission denied|auth fail|not allowed|interactive' | tail -n 2 | tr '\n' ' ')
-            if [ -z "$AUTH_ERR" ]; then
-              AUTH_ERR=$(echo "$SSH_RAW_ERR" | tail -n 2 | tr '\n' ' ')
-            fi
-            
-            echo "::error title=SSH Auth Failed::$AUTH_ERR"
-            echo "❌ **SSH Connection Failed! (Exit Code: $SSH_CODE)**" >> $GITHUB_STEP_SUMMARY
-            echo '```text' >> $GITHUB_STEP_SUMMARY
-            echo "$AUTH_ERR" >> $GITHUB_STEP_SUMMARY
-            echo '```' >> $GITHUB_STEP_SUMMARY
-            exit 1
-          fi
-          rm -f /tmp/ssh_key
 
       - name: Synchronize Files with GoDaddy WordPress Hosting Server
         uses: godaddy-wordpress/gd-wordpress-deployer@v1
         with:
-          remote_host: "1322052.us26.myftpupload.com"
-          ssh_user: "git_deployer_c2a5a520dd_1322052"
+          remote_host: "1322052.us26.ssh.myftpupload.com"
+          ssh_user: "git_deployer_272ce35f3c_1322052"
           ssh_private_key: ${{ env.DEPLOY_KEY }}
           deployment_dest: ${{ steps.resolve_dest.outputs.target_dest }}
           enable_health_check: "no"
