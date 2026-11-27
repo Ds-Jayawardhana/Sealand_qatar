@@ -65,29 +65,36 @@ jobs:
           echo "EOF" >> $GITHUB_ENV
           
           KEY_LINES=$(wc -l < /tmp/ssh_key)
-          FIRST_LINE=$(head -n 1 /tmp/ssh_key)
-          LAST_LINE=$(tail -n 1 /tmp/ssh_key)
-          
           echo "::notice title=Key Info::Lines: $KEY_LINES | Source: $KEY_SOURCE"
+          echo "- **Key Source:** \`$KEY_SOURCE\`" >> $GITHUB_STEP_SUMMARY
+          echo "- **Key Lines:** $KEY_LINES" >> $GITHUB_STEP_SUMMARY
           
-          echo "Testing SSH connection to 1322052.us26.myftpupload.com..."
-          ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "Scanning host keys..."
+          ssh-keyscan -H "1322052.us26.myftpupload.com" >> ~/.ssh/known_hosts 2>/dev/null || true
           
-          SSH_OUTPUT=$(ssh -vv -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH_AUTH_SUCCESS ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1; ls -ld html/wp-content/themes/sealandqatar 2>&1" 2>&1 || true)
+          echo "Testing SSH connection..."
+          set +e
+          SSH_OUTPUT=$(ssh -i /tmp/ssh_key -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 git_deployer_c2a5a520dd_1322052@1322052.us26.myftpupload.com "echo '=== SSH_AUTH_SUCCESS ==='; pwd; ls -ld /html 2>&1; ls -ld /html/wp-content/themes/sealandqatar 2>&1" 2>&1)
+          SSH_CODE=$?
+          set -e
           
+          echo "SSH Exit Code: $SSH_CODE"
+          echo "SSH Output:"
           echo "$SSH_OUTPUT"
           
-          if echo "$SSH_OUTPUT" | grep -q "SSH_AUTH_SUCCESS"; then
+          if [ $SSH_CODE -eq 0 ] && echo "$SSH_OUTPUT" | grep -q "SSH_AUTH_SUCCESS"; then
             echo "::notice title=SSH Status::SSH Connected Successfully!"
             echo "✅ **SSH Connection Successful!**" >> $GITHUB_STEP_SUMMARY
+            echo '```text' >> $GITHUB_STEP_SUMMARY
+            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
           else
-            # Extract last 5 lines of SSH error for annotation
-            SHORT_ERR=$(echo "$SSH_OUTPUT" | grep -iE 'permission denied|fatal|error|refused|timed out|disconnect' | tail -n 3 | tr '\n' ' | ')
-            if [ -z "$SHORT_ERR" ]; then
-              SHORT_ERR=$(echo "$SSH_OUTPUT" | tail -n 3 | tr '\n' ' | ')
-            fi
-            echo "::error title=SSH Failed::$SHORT_ERR"
-            echo "❌ **SSH Connection Failed!**" >> $GITHUB_STEP_SUMMARY
+            echo "::error title=SSH Failed::SSH authentication failed (exit $SSH_CODE). Make sure your public key is added to GoDaddy!"
+            echo "❌ **SSH Connection Failed! (Exit Code: $SSH_CODE)**" >> $GITHUB_STEP_SUMMARY
+            echo '```text' >> $GITHUB_STEP_SUMMARY
+            echo "$SSH_OUTPUT" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "👉 **Action Required:** Paste your public key into GoDaddy CI/CD / SSH settings: \`ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH6eGbkAoz5+9tRlxGH9VVpalZBc8Rf+iYzEPAqOrt9e godaddy-wordpress-cicd\`" >> $GITHUB_STEP_SUMMARY
             exit 1
           fi
           rm -f /tmp/ssh_key
