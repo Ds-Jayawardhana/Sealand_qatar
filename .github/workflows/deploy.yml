@@ -1,0 +1,27 @@
+name: Deploy WordPress to GoDaddy via rsync
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      deployment_dest:
+        description: 'Target server directory, default is theme directory'
+        required: false
+        default: 'wp-content/themes/sealandqatar'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v3
+
+      - name: Synchronize Files with GoDaddy WordPress Hosting Server
+        uses: godaddy-wordpress/gd-wordpress-deployer@v1
+        with:
+          remote_host: "1322052.us26.myftpupload.com"
+          ssh_user: "git_deployer_c2a5a520dd_1322052"
+          ssh_private_key: ${{secrets.PRIVATE_KEY}}
+          deployment_dest: ${{ github.event.inputs.deployment_dest || 'wp-content/themes/sealandqatar' }}
