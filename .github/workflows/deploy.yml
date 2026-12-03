@@ -85,7 +85,13 @@ jobs:
                   try:
                       r_stat = sftp.stat(remote_file)
                       if r_stat.st_size == l_stat.st_size:
-                          need_put = False
+                          # Same size could still have different content (e.g., 20+ -> 12+); compare bytes for text/code or small files
+                          if l_stat.st_size <= 512 * 1024:
+                              with open(local_file, "rb") as lf, sftp.open(remote_file, "rb") as rf:
+                                  if lf.read() == rf.read():
+                                      need_put = False
+                          else:
+                              need_put = False
                   except IOError:
                       need_put = True
 
