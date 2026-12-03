@@ -54,7 +54,7 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 		<div class="section-container">
 			<div class="hero-stats-box" data-animate="fade-up">
 				<div class="stat-card">
-					<span class="stat-number">20+</span>
+					<span class="stat-number">12+</span>
 					<span class="stat-label">Years Experience</span>
 				</div>
 				<div class="stat-card">
@@ -181,7 +181,7 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 					<div class="trusted-img-box">
 						<img src="<?php echo esc_url( $assets_uri . 'facility-salwa.jpg' ); ?>" alt="Sealand Qatar Workshop" loading="lazy">
 						<div class="floating-exp-card">
-							<span class="exp-number">20+</span>
+							<span class="exp-number">12+</span>
 							<span class="exp-text">Years of<br>GCC Experience</span>
 						</div>
 					</div>

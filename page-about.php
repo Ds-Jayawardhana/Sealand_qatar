@@ -33,9 +33,9 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 				</div>
 				<div class="trusted-content-wrap" data-animate="fade-up">
 					<span class="section-pretitle">OUR STORY</span>
-					<h2 class="section-title">Two Decades of Maritime Excellence</h2>
+					<h2 class="section-title">Maritime Excellence Since 2014</h2>
 					<p class="section-lead">
-						Established in Doha's Salwa Industrial Area, Sealand Marine Services has grown to become one of Qatar's most trusted providers of integrated marine and industrial solutions.
+						Established in 2014 in Doha's Salwa Industrial Area, Sealand Marine Services has grown to become one of Qatar's most trusted providers of integrated marine and industrial solutions.
 					</p>
 					<p class="section-lead">
 						We operate a fully equipped workshop with 1/8" to 12" crimping presses, precision lathes, and calibration benches. Our mobile emergency fleet serves all Qatar commercial ports 24 hours a day, 365 days a year.
@@ -53,7 +53,7 @@ $assets_uri = get_template_directory_uri() . '/assets/images/';
 		<div class="section-container">
 			<div class="hero-stats-box" data-animate="fade-up">
 				<div class="stat-card">
-					<span class="stat-number">20+</span>
+					<span class="stat-number">12+</span>
 					<span class="stat-label">Years Experience</span>
 				</div>
 				<div class="stat-card">

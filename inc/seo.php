@@ -243,7 +243,7 @@ function sealandqatar_seo_meta_tags() {
 	$slug    = get_post_field( 'post_name', get_post() );
 
 	$descriptions = array(
-		'about-us'                   => 'Established in Salwa Industrial Area, Doha, Sealand Marine Services provides two decades of maritime engineering excellence, 24/7 port dispatch, and certified workshop facilities.',
+		'about-us'                   => 'Established in 2014 in Salwa Industrial Area, Doha, Sealand Marine Services brings 12+ years of maritime engineering excellence, 24/7 port dispatch, and certified workshop facilities.',
 		'services'                   => 'Comprehensive marine engineering divisions in Qatar: boat engine repair, 1/8" to 12" hydraulic hose crimping, ship chandelling, marine lubricants, and refrigerant gas supply.',
 		'hydraulic-trading-services' => 'Qatar hydraulic workshop specializing in 1/8" to 12" high-pressure hose crimping, stainless steel fittings, valves, flanges, and 24/7 mobile port dispatch.',
 		'ship-chandelling'           => 'Ship chandelling across Qatar ports: Caltex, Shell, Castrol, Mobil marine lubricants, industrial cleaning chemicals, descalers, marine mattresses, bed linen, and IMPA/ISSA stores.',
